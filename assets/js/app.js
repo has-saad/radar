@@ -40,7 +40,23 @@
 
   /* ---------- نموذج التقدّم ---------- */
   function unitKey(c, u) { return "u:" + c + ":" + u; }
-  function getUnit(c, u) { return read()[unitKey(c, u)] || {}; }
+  /* تنقية بيانات الوحدة المقروءة من التخزين قبل استخدامها في الواجهة:
+     الأرقام تُحوَّل إلى أعداد صحيحة، والإجابات إلى مصفوفة أعداد أو null،
+     حتى لا تصل قيمة معدّلة يدويًا في localStorage إلى innerHTML نصًّا. */
+  function int(v) { var n = Number(v); return isFinite(n) ? Math.max(0, Math.floor(n)) : undefined; }
+  function getUnit(c, u) {
+    var raw = read()[unitKey(c, u)];
+    if (!raw || typeof raw !== "object") return {};
+    var st = {};
+    if (raw.read) st.read = true;
+    if (raw.activity) st.activity = true;
+    if (raw.passed === true) st.passed = true;
+    else if (raw.passed === false) st.passed = false;
+    ["last", "best", "attempts"].forEach(function (k) { if (raw[k] !== undefined) { var n = int(raw[k]); if (n !== undefined) st[k] = n; } });
+    // الإجابة الصالحة رقم خيار صحيح من ٠ إلى ٣ فقط؛ وما عداه (مثل "" أو نص) يصبح null
+    if (Array.isArray(raw.answers)) st.answers = raw.answers.map(function (a) { return (typeof a === "number" && a % 1 === 0 && a >= 0 && a <= 3) ? a : null; });
+    return st;
+  }
   function setUnit(c, u, patch) {
     var s = read(), k = unitKey(c, u), cur = s[k] || {};
     Object.keys(patch).forEach(function (p) { cur[p] = patch[p]; });

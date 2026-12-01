@@ -6,8 +6,20 @@
   <title>منصة رادار — دورات في تقييم المعلومات وكشف التضليل</title>
   <meta name="description" content="منصة تعليمية عربية تقدّم دورات قصيرة في تقييم مصادر المعلومات بمعايير RADAR وكشف المعلومات المضللة. نموذج تعليمي جامعي لمقرر الإنترنت والتعليم.">
   <meta name="theme-color" content="#1F3A5F">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="منصة رادار — دورات في تقييم المعلومات وكشف التضليل">
+  <meta property="og:description" content="منصة تعليمية عربية تقدّم دورات قصيرة في تقييم مصادر المعلومات بمعايير RADAR وكشف المعلومات المضللة. نموذج تعليمي جامعي لمقرر الإنترنت والتعليم.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="منصة رادار">
+  <meta property="og:url" content="https://has-saad.github.io/radar/">
+  <meta property="og:image" content="https://has-saad.github.io/radar/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="منصة رادار: تعلّم كيف تميّز المعلومة الموثوقة، مع رسم رادار وحروف RADAR الخمسة">
+  <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.className = "js";</script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
 </head>
 <body>
 <!-- header:start home -->
@@ -34,20 +46,23 @@
     <span class="storage-note" id="storage-note" hidden></span>
   </div>
 </div>
+<noscript><p class="noscript-bar">هذه المنصة تحتاج إلى تفعيل JavaScript لعرض الدورات والأنشطة والاختبارات وحفظ التقدّم. فعّله من إعدادات المتصفح ثم أعد تحميل الصفحة. صفحة <a href="review.html">المراجعة والمراجع</a> تعرض الخلاصة والمراجع دونه.</p></noscript>
 <!-- header:end -->
 <main id="main" tabindex="-1">
   <div class="wrap">
 
     <section class="hero" aria-labelledby="hero-title">
       <div>
-        <span class="eyebrow">منصة تعليمية عربية · بلا حساب · مجانية</span>
+        
         <h1 id="hero-title">رادار: تعلّم كيف تميّز المعلومة الموثوقة</h1>
         <p class="lead">منصة دورات قصيرة تعلّمك معايير RADAR لتقييم مصداقية المصادر، وطرق كشف المعلومات المضللة، عبر دروس منظمة وأنشطة تفاعلية واختبارات بتغذية راجعة.</p>
         <div class="btn-row">
-          <a class="btn" href="courses.html">تصفّح الدورات</a>
-          <a class="btn ghost" href="paths.html">اختر مسارًا تعليميًا</a>
+          <a class="btn" href="lesson.html?course=radar-basics&amp;unit=1">ابدأ التعلّم من الوحدة الأولى</a>
+          <a class="btn ghost" href="courses.html">تصفّح الدورات</a>
         </div>
-        <div class="stat-row" id="stats" aria-label="إحصاءات المنصة"></div>
+        <p class="hero-note" id="stats"></p>
+        <p class="demo-path">تريد جولة سريعة؟ وحدة <a href="lesson.html?course=radar-basics&amp;unit=3">«من المعايير إلى الحكم»</a> تجمع في صفحة واحدة: درسًا، ونشاطًا تطبيقيًا، واختبارًا بتغذية راجعة، وملخصًا للمراجعة.</p>
+        <nav class="radar-strip" aria-label="معايير RADAR الخمسة"><a href="lesson.html?course=radar-basics&amp;unit=2" class="rs-link"><span class="rs-cap">تعرّف على المعايير الخمسة</span><span class="rs-letters" aria-hidden="true"><b style="--c:#1F6B71">R</b><b style="--c:#1F3A5F">A</b><b style="--c:#855510">D</b><b style="--c:#6B4E8A">A</b><b style="--c:#A23B3B">R</b></span><span class="rs-names">الصلة، والجهة والخبرة، والتاريخ، والمظهر، والغرض</span></a></nav>
       </div>
       <svg class="hero-art" data-animated viewBox="0 0 300 300" role="img" aria-labelledby="hero-art-title">
         <title id="hero-art-title">رسم رادار يمسح عدة مصادر ويميّز واحدًا موثوقًا منها</title>
@@ -57,6 +72,21 @@
         <path d="M150 150 L150 10 A140 140 0 0 1 271 80 Z" fill="url(#sweep)"><animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="7s" repeatCount="indefinite"/></path>
         <circle cx="205" cy="95" r="8" fill="#F2C14E"/><circle cx="95" cy="200" r="5" fill="#C9D3DE" opacity=".7"/><circle cx="210" cy="215" r="5" fill="#C9D3DE" opacity=".7"/><circle cx="80" cy="105" r="5" fill="#C9D3DE" opacity=".7"/>
       </svg>
+    </section>
+
+    <section class="reveal" aria-labelledby="courses-title">
+      <div class="section-head"><h2 id="courses-title">الدورات المتاحة</h2><p>ابدأ بالدورة المبتدئة، أو اختر ما يناسبك. <a href="courses.html">ابحث وصفِّ الدورات</a>.</p></div>
+      <div class="course-grid" id="course-list"><noscript><p>عرض الدورات يحتاج إلى تفعيل JavaScript في المتصفح.</p></noscript></div>
+    </section>
+
+    <section class="reveal" aria-labelledby="cats-title">
+      <div class="section-head"><h2 id="cats-title">تصنيفات الدورات</h2><p>ثلاثة تصنيفات تغطي المهارة من الفهم إلى التطبيق.</p></div>
+      <div class="cat-grid" id="cats"></div>
+    </section>
+
+    <section class="reveal" aria-labelledby="paths-title">
+      <div class="section-head"><h2 id="paths-title">المسارات التعليمية</h2><p>المسار مجموعة دورات مرتّبة لتحقيق هدف تعلّم واضح.</p></div>
+      <div class="grid grid-2" id="path-list"></div>
     </section>
 
     <section class="reveal" aria-labelledby="about-title">
@@ -87,21 +117,6 @@
           <ul class="check-list" id="objectives"></ul>
         </div>
       </div>
-    </section>
-
-    <section class="reveal" aria-labelledby="cats-title">
-      <div class="section-head"><h2 id="cats-title">تصنيفات الدورات</h2><p>ثلاثة تصنيفات تغطي المهارة من الفهم إلى التطبيق.</p></div>
-      <div class="cat-grid" id="cats"></div>
-    </section>
-
-    <section class="reveal" aria-labelledby="courses-title">
-      <div class="section-head"><h2 id="courses-title">الدورات المتاحة</h2><p>ابدأ بالدورة المبتدئة، أو اختر ما يناسبك. <a href="courses.html">ابحث وصفِّ الدورات</a>.</p></div>
-      <div class="course-grid" id="course-list"><noscript><p>عرض الدورات يحتاج إلى تفعيل JavaScript في المتصفح.</p></noscript></div>
-    </section>
-
-    <section class="reveal" aria-labelledby="paths-title">
-      <div class="section-head"><h2 id="paths-title">المسارات التعليمية</h2><p>المسار مجموعة دورات مرتّبة لتحقيق هدف تعلّم واضح.</p></div>
-      <div class="grid grid-2" id="path-list"></div>
     </section>
 
     <section class="reveal" aria-labelledby="design-title">
@@ -147,24 +162,20 @@
       <a href="index.html#team">فريق المشروع</a>
       <a href="review.html#refs">المراجع</a>
       <a href="faq.html">الأسئلة والملاحظات</a>
-      <button type="button" class="link-btn" id="reset-progress">إعادة ضبط التقدّم</button>
+      <button type="button" class="link-btn" id="reset-progress">أعد ضبط التقدّم</button>
     </div>
   </div>
 </footer>
 <!-- footer:end -->
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
-<script src="assets/js/ui.js"></script>
+<script src="assets/js/data.js?v=12"></script>
+<script src="assets/js/app.js?v=12"></script>
+<script src="assets/js/ui.js?v=12"></script>
 <script>
 (function () {
   "use strict";
   var R = window.Radar, D = R.data;
   var units = D.COURSES.reduce(function (n, c) { return n + c.units.length; }, 0);
-  document.getElementById("stats").innerHTML =
-    "<div><b>" + R.ar(D.COURSES.length) + "</b><span>دورات</span></div>" +
-    "<div><b>" + R.ar(units) + "</b><span>وحدات تعليمية</span></div>" +
-    "<div><b>" + R.ar(D.PATHS.length) + "</b><span>مسارات تعليمية</span></div>" +
-    "<div><b>بلا</b><span>حساب أو تسجيل</span></div>";
+  document.getElementById("stats").textContent = R.ar(D.COURSES.length) + " دورات قصيرة في " + R.ar(units) + " وحدات، مجانية ودون حساب.";
 
   document.getElementById("objectives").innerHTML = Object.keys(D.OBJECTIVES).map(function (k) {
     return "<li>" + D.OBJECTIVES[k].text + "</li>";
@@ -172,16 +183,16 @@
 
   document.getElementById("cats").innerHTML = Object.keys(D.CATEGORIES).map(function (k) {
     var n = D.COURSES.filter(function (c) { return c.category === k; }).length;
-    return '<a class="cat-card" href="courses.html?cat=' + k + '"><b>' + D.CATEGORIES[k].label + "</b><span>" + D.CATEGORIES[k].desc + "</span><small>" + R.ar(n) + " دورة ←</small></a>";
+    return '<a class="cat-card" href="courses.html?cat=' + k + '"><b>' + D.CATEGORIES[k].label + "</b><span>" + D.CATEGORIES[k].desc + "</span><small>" + R.ar(n) + " دورة</small></a>";
   }).join("");
 
   document.getElementById("course-list").innerHTML = D.COURSES.map(function (c) { return R.courseCard(c); }).join("");
 
   document.getElementById("path-list").innerHTML = D.PATHS.map(function (p) {
     var pr = R.pathProgress(p);
-    return '<div class="card"><h3 style="margin-bottom:.3rem">' + p.title + '</h3><p style="color:var(--muted);margin-bottom:.6rem">' + p.levels + " · " + R.ar(p.courses.length) + " دورات</p><p>" + p.goal + "</p>" +
+    return '<div class="card"><h3 style="margin-bottom:.3rem">' + p.title + '</h3><p style="color:var(--muted);margin-bottom:.6rem">' + p.levels + "، " + R.ar(p.courses.length) + " دورات</p><p>" + p.goal + "</p>" +
       R.progressBar(pr.pct, "نسبة إنجاز " + p.title) +
-      '<p style="margin:.4rem 0 0;font-size:.9rem;color:var(--muted)">أنجزت ' + R.ar(pr.pct) + '٪ · <a href="paths.html#' + p.id + '">تفاصيل المسار</a></p></div>';
+      '<p style="margin:.4rem 0 0;font-size:.9rem;color:var(--muted)">أنجزت ' + R.ar(pr.pct) + '٪، <a href="paths.html#' + p.id + '">تفاصيل المسار</a></p></div>';
   }).join("");
 })();
 </script>

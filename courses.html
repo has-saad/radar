@@ -6,8 +6,20 @@
   <title>الدورات — منصة رادار</title>
   <meta name="description" content="تصفّح دورات منصة رادار في تقييم المصادر والتحقق من المعلومات، وابحث فيها وصفِّها حسب التصنيف والمستوى.">
   <meta name="theme-color" content="#1F3A5F">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="الدورات — منصة رادار">
+  <meta property="og:description" content="تصفّح دورات منصة رادار في تقييم المصادر والتحقق من المعلومات، وابحث فيها وصفِّها حسب التصنيف والمستوى.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="منصة رادار">
+  <meta property="og:url" content="https://has-saad.github.io/radar/courses.html">
+  <meta property="og:image" content="https://has-saad.github.io/radar/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="منصة رادار: تعلّم كيف تميّز المعلومة الموثوقة، مع رسم رادار وحروف RADAR الخمسة">
+  <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.className = "js";</script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
 </head>
 <body>
 <!-- header:start courses -->
@@ -34,6 +46,7 @@
     <span class="storage-note" id="storage-note" hidden></span>
   </div>
 </div>
+<noscript><p class="noscript-bar">هذه المنصة تحتاج إلى تفعيل JavaScript لعرض الدورات والأنشطة والاختبارات وحفظ التقدّم. فعّله من إعدادات المتصفح ثم أعد تحميل الصفحة. صفحة <a href="review.html">المراجعة والمراجع</a> تعرض الخلاصة والمراجع دونه.</p></noscript>
 <!-- header:end -->
 <main id="main" tabindex="-1">
   <div class="wrap">
@@ -49,15 +62,9 @@
           <label for="q">ابحث في الدورات</label>
           <input id="q" name="q" type="search" placeholder="مثال: القراءة الجانبية، المصدر الأولي…" autocomplete="off">
         </div>
-        <div class="field">
-          <label for="cat">التصنيف</label>
-          <select id="cat" name="cat"><option value="">كل التصنيفات</option></select>
-        </div>
-        <div class="field">
-          <label for="lvl">المستوى</label>
-          <select id="lvl" name="lvl"><option value="">كل المستويات</option></select>
-        </div>
-        <div class="f-actions"><button type="reset" class="btn ghost">مسح التصفية</button></div>
+        <fieldset class="chips f-cat"><legend>التصنيف</legend><div class="chip-row" id="cat-chips"></div></fieldset>
+        <fieldset class="chips f-lvl"><legend>المستوى</legend><div class="chip-row" id="lvl-chips"></div></fieldset>
+        <div class="f-actions"><button type="reset" class="btn ghost">امسح التصفية</button></div>
       </form>
       <p class="results-line" id="results-line" role="status" aria-live="polite"></p>
       <div class="course-grid" id="course-list"><noscript><p>عرض الدورات يحتاج إلى تفعيل JavaScript في المتصفح.</p></noscript></div>
@@ -78,22 +85,31 @@
       <a href="index.html#team">فريق المشروع</a>
       <a href="review.html#refs">المراجع</a>
       <a href="faq.html">الأسئلة والملاحظات</a>
-      <button type="button" class="link-btn" id="reset-progress">إعادة ضبط التقدّم</button>
+      <button type="button" class="link-btn" id="reset-progress">أعد ضبط التقدّم</button>
     </div>
   </div>
 </footer>
 <!-- footer:end -->
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
-<script src="assets/js/ui.js"></script>
+<script src="assets/js/data.js?v=12"></script>
+<script src="assets/js/app.js?v=12"></script>
+<script src="assets/js/ui.js?v=12"></script>
 <script>
 (function () {
   "use strict";
   var R = window.Radar, D = R.data;
   var form = document.getElementById("filters");
-  var q = document.getElementById("q"), cat = document.getElementById("cat"), lvl = document.getElementById("lvl");
-  Object.keys(D.CATEGORIES).forEach(function (k) { cat.insertAdjacentHTML("beforeend", '<option value="' + k + '">' + D.CATEGORIES[k].label + "</option>"); });
-  Object.keys(D.LEVELS).forEach(function (k) { lvl.insertAdjacentHTML("beforeend", '<option value="' + k + '">' + D.LEVELS[k].label + "</option>"); });
+  var q = document.getElementById("q");
+  // التصفية بأزرار اختيار ظاهرة (أزرار راديو أصلية: تعمل بالأسهم وقارئات الشاشة)
+  function chips(id, name, map, allLabel) {
+    var html = '<label class="chip"><input type="radio" name="' + name + '" value="" checked><span>' + allLabel + "</span></label>";
+    Object.keys(map).forEach(function (k) { html += '<label class="chip"><input type="radio" name="' + name + '" value="' + k + '"><span>' + map[k].label + "</span></label>"; });
+    document.getElementById(id).innerHTML = html;
+  }
+  chips("cat-chips", "cat", D.CATEGORIES, "الكل");
+  chips("lvl-chips", "lvl", D.LEVELS, "كل المستويات");
+  function pick(name, v) { var el = form.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (el) el.checked = true; }
+  var cat = { get value() { var c = form.querySelector('input[name="cat"]:checked'); return c ? c.value : ""; }, set value(v) { pick("cat", v); } };
+  var lvl = { get value() { var c = form.querySelector('input[name="lvl"]:checked'); return c ? c.value : ""; }, set value(v) { pick("lvl", v); } };
 
   // قراءة التصفية من الرابط (مثل courses.html?cat=verify)
   if (D.CATEGORIES[R.param("cat")]) cat.value = R.param("cat");
@@ -134,8 +150,7 @@
     try { history.replaceState(null, "", params.length ? "?" + params.join("&") : location.pathname); } catch (e) { /* تجاهل */ }
   }
   q.addEventListener("input", render);
-  cat.addEventListener("change", render);
-  lvl.addEventListener("change", render);
+  form.addEventListener("change", function (e) { if (e.target.name === "cat" || e.target.name === "lvl") render(); });
   form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
   form.addEventListener("reset", function () { setTimeout(render, 0); });
   render();

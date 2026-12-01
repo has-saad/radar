@@ -6,8 +6,20 @@
   <title>المسارات التعليمية — منصة رادار</title>
   <meta name="description" content="مسارات تعليمية تجمع دورات منصة رادار بالترتيب لتحقيق هدف تعلّم واضح، مع نسبة إنجاز لكل مسار.">
   <meta name="theme-color" content="#1F3A5F">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="المسارات التعليمية — منصة رادار">
+  <meta property="og:description" content="مسارات تعليمية تجمع دورات منصة رادار بالترتيب لتحقيق هدف تعلّم واضح، مع نسبة إنجاز لكل مسار.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="منصة رادار">
+  <meta property="og:url" content="https://has-saad.github.io/radar/paths.html">
+  <meta property="og:image" content="https://has-saad.github.io/radar/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="منصة رادار: تعلّم كيف تميّز المعلومة الموثوقة، مع رسم رادار وحروف RADAR الخمسة">
+  <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.className = "js";</script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
 </head>
 <body>
 <!-- header:start paths -->
@@ -34,6 +46,7 @@
     <span class="storage-note" id="storage-note" hidden></span>
   </div>
 </div>
+<noscript><p class="noscript-bar">هذه المنصة تحتاج إلى تفعيل JavaScript لعرض الدورات والأنشطة والاختبارات وحفظ التقدّم. فعّله من إعدادات المتصفح ثم أعد تحميل الصفحة. صفحة <a href="review.html">المراجعة والمراجع</a> تعرض الخلاصة والمراجع دونه.</p></noscript>
 <!-- header:end -->
 <main id="main" tabindex="-1">
   <div class="wrap">
@@ -60,13 +73,13 @@
       <a href="index.html#team">فريق المشروع</a>
       <a href="review.html#refs">المراجع</a>
       <a href="faq.html">الأسئلة والملاحظات</a>
-      <button type="button" class="link-btn" id="reset-progress">إعادة ضبط التقدّم</button>
+      <button type="button" class="link-btn" id="reset-progress">أعد ضبط التقدّم</button>
     </div>
   </div>
 </footer>
 <!-- footer:end -->
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/data.js?v=12"></script>
+<script src="assets/js/app.js?v=12"></script>
 <script>
 (function () {
   "use strict";
@@ -78,7 +91,7 @@
     return '<article class="path-card reveal" id="' + p.id + '" aria-labelledby="' + p.id + '-t">' +
       '<div class="path-head"><div style="flex:1;min-width:240px">' +
         '<h2 id="' + p.id + '-t" style="margin-bottom:.2rem">' + p.title + "</h2>" +
-        '<p style="color:var(--muted);margin-bottom:.6rem">' + p.levels + " · " + ar(p.courses.length) + " دورات · " + ar(pr.total) + " وحدات</p>" +
+        '<p style="color:var(--muted);margin-bottom:.6rem">' + p.levels + "، " + ar(p.courses.length) + " دورات، " + ar(pr.total) + " وحدات</p>" +
         "<p><strong>هدف المسار:</strong> " + p.goal + "</p>" +
         '<p style="margin:0"><strong>لمن؟</strong> ' + p.who + "</p>" +
       '</div><div class="pct"><b>' + ar(pr.pct) + "٪</b>" + R.progressBar(pr.pct, "نسبة إنجاز " + p.title) +
@@ -86,7 +99,7 @@
       '<ol class="path-steps">' + p.courses.map(function (cid, i) {
         var c = D.course(cid), cp = R.courseProgress(c);
         return '<li class="' + (cp.complete ? "complete" : "") + '"><span class="num" aria-hidden="true">' + (cp.complete ? "✓" : ar(i + 1)) + "</span>" +
-          '<div><a href="course.html?id=' + c.id + '">' + c.title + '</a><div style="font-size:.88rem;color:var(--muted)">المستوى: ' + D.LEVELS[c.level].label + " · " + ar(c.minutes) + " دقيقة · " + ar(c.units.length) + " وحدات</div></div>" +
+          '<div><a href="course.html?id=' + c.id + '">' + c.title + '</a><div style="font-size:.88rem;color:var(--muted)">المستوى: ' + D.LEVELS[c.level].label + "، " + ar(c.minutes) + " دقيقة، " + ar(c.units.length) + " وحدات</div></div>" +
           '<div class="side">' + R.progressBar(cp.pct, "نسبة إنجاز " + c.title) + (cp.complete ? "مكتملة" : cp.started ? "أنجزت " + ar(cp.pct) + "٪" : "لم تبدأ") + "</div></li>";
       }).join("") + "</ol>" +
       '<div class="btn-row">' + (nextC ? '<a class="btn" href="course.html?id=' + nextC.id + '">' + (pr.done ? "تابع المسار: " : "ابدأ المسار: ") + nextC.title + "</a>" : '<span class="badge st-done" style="font-size:.95rem;padding:.4rem 1rem">✓ أكملت هذا المسار</span>') + "</div>" +

@@ -6,8 +6,20 @@
   <title>الدورة — منصة رادار</title>
   <meta name="description" content="صفحة تعريف الدورة: الوصف، والفئة المستهدفة، والمتطلبات، والأهداف، والوحدات، وطريقة الإكمال.">
   <meta name="theme-color" content="#1F3A5F">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="الدورة — منصة رادار">
+  <meta property="og:description" content="صفحة تعريف الدورة: الوصف، والفئة المستهدفة، والمتطلبات، والأهداف، والوحدات، وطريقة الإكمال.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="منصة رادار">
+  <meta property="og:url" content="https://has-saad.github.io/radar/course.html">
+  <meta property="og:image" content="https://has-saad.github.io/radar/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="منصة رادار: تعلّم كيف تميّز المعلومة الموثوقة، مع رسم رادار وحروف RADAR الخمسة">
+  <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.className = "js";</script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
 </head>
 <body>
 <!-- header:start courses -->
@@ -34,6 +46,7 @@
     <span class="storage-note" id="storage-note" hidden></span>
   </div>
 </div>
+<noscript><p class="noscript-bar">هذه المنصة تحتاج إلى تفعيل JavaScript لعرض الدورات والأنشطة والاختبارات وحفظ التقدّم. فعّله من إعدادات المتصفح ثم أعد تحميل الصفحة. صفحة <a href="review.html">المراجعة والمراجع</a> تعرض الخلاصة والمراجع دونه.</p></noscript>
 <!-- header:end -->
 <main id="main" tabindex="-1">
   <div class="wrap" id="course-root">
@@ -54,13 +67,13 @@
       <a href="index.html#team">فريق المشروع</a>
       <a href="review.html#refs">المراجع</a>
       <a href="faq.html">الأسئلة والملاحظات</a>
-      <button type="button" class="link-btn" id="reset-progress">إعادة ضبط التقدّم</button>
+      <button type="button" class="link-btn" id="reset-progress">أعد ضبط التقدّم</button>
     </div>
   </div>
 </footer>
 <!-- footer:end -->
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/data.js?v=12"></script>
+<script src="assets/js/app.js?v=12"></script>
 <script>
 (function () {
   "use strict";
@@ -117,9 +130,9 @@
     '<section class="reveal" aria-labelledby="units-title"><div class="section-head"><h2 id="units-title">وحدات الدورة</h2><p>تظهر حالة كل وحدة: مكتملة، أو قيد التقدّم، أو لم تبدأ.</p></div>' +
       '<ol class="unit-list">' + c.units.map(function (u, idx) {
         var s = R.unitStatus(c.id, u), st = R.getUnit(c.id, u.id);
-        var score = st.best !== undefined ? " · أفضل نتيجة: " + ar(st.best) + " من " + ar(u.quiz.length) : "";
+        var score = st.best !== undefined ? "، أفضل نتيجة: " + ar(st.best) + " من " + ar(u.quiz.length) : "";
         return '<li class="' + s + '"><span class="num" aria-hidden="true">' + (s === "done" ? "✓" : ar(idx + 1)) + "</span>" +
-          '<div><a href="lesson.html?course=' + c.id + "&unit=" + u.id + '">الوحدة ' + ar(idx + 1) + ": " + u.title + "</a><small>" + u.intro + " · " + ar(u.minutes) + " دقيقة" + score + "</small></div>" +
+          '<div><a href="lesson.html?course=' + c.id + "&unit=" + u.id + '">الوحدة ' + ar(idx + 1) + ": " + u.title + "</a>" + (u.serves ? ' <span class="unit-serves">' + u.serves.map(function (k) { return '<span class="objective-tag">' + D.OBJECTIVES[k].tag + "</span>"; }).join("") + "</span>" : "") + "<small>" + u.intro + "، " + ar(u.minutes) + " دقيقة" + score + "</small></div>" +
           '<span class="badge ' + (s === "done" ? "st-done" : s === "progress" ? "st-progress" : "") + '">' + R.statusLabel(s) + "</span></li>";
       }).join("") + "</ol>" +
     "</section>" +

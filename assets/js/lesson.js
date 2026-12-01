@@ -17,13 +17,27 @@
   document.title = unit.title + " — " + course.title + " — منصة رادار";
   var KEYS = ["أ", "ب", "ج", "د"];
 
+  /* وسوم الأهداف التي تخدمها الوحدة: تُظهر للمتعلم والمصحح الربط بين الهدف والنشاط والتقويم */
+  function objTags(prefix) {
+    var list = unit.serves || [];
+    if (!list.length) return "";
+    return '<p class="serves">' + prefix + " " + list.map(function (k) {
+      return '<span class="objective-tag" title="' + D.OBJECTIVES[k].text + '">' + D.OBJECTIVES[k].tag + "</span>" + '<span class="serves-name">' + D.OBJECTIVES[k].name + "</span>";
+    }).join(" ") + "</p>";
+  }
+
   /* نص شرط الإكمال المعتمد لهذه الوحدة */
   function ruleText() {
     if (R.hasObjectives(unit)) {
       var per = R.objectiveBreakdown(unit);
       return "تحقيق معيار الإتقان (" + ar(Math.round(R.MASTERY * 100)) + "٪) في كل هدف على حدة، لا في المجموع فقط: " +
-        Object.keys(per).map(function (k) { return D.OBJECTIVES[k].tag + " (" + ar(per[k].need) + " من " + ar(per[k].total) + ")"; }).join("، ") +
-        ". لأن عدد أسئلة كل هدف قليل، يعني معيار ٨٠٪ هنا الإجابة الصحيحة عن كل أسئلة الهدف.";
+        Object.keys(per).map(function (k) { return D.OBJECTIVES[k].tag + " (" + ar(per[k].need) + " من " + ar(per[k].total) + ")"; }).join("، ") + "." +
+        // تُضاف الجملة التوضيحية حسب الأعداد الفعلية: هل يسمح المعيار بخطأ في كل هدف أم يشترط كل الإجابات؟
+        (Object.keys(per).every(function (k) { return per[k].need === per[k].total; })
+          ? " لأن عدد أسئلة كل هدف قليل، يعني معيار ٨٠٪ هنا الإجابة الصحيحة عن كل أسئلة الهدف."
+          : Object.keys(per).every(function (k) { return per[k].total - per[k].need === 1; })
+            ? " أي يُسمح بخطأ واحد في كل هدف."
+            : "");
     }
     return "الإجابة الصحيحة عن " + ar(R.need(unit.quiz.length, D.PASS_RATIO)) + " من " + ar(unit.quiz.length) + " على الأقل.";
   }
@@ -41,12 +55,29 @@
       '<h2 id="side-title"><a href="course.html?id=' + course.id + '" style="text-decoration:none;color:inherit">' + course.title + "</a></h2>" +
       R.progressBar(p.pct, "نسبة إنجاز الدورة") +
       '<span style="font-size:.86rem;color:var(--muted)" id="side-progress">أنجزت ' + ar(p.done) + " من " + ar(p.total) + " وحدات (" + ar(p.pct) + "٪)</span>" +
+      '<details class="side-units"' + (sideOpen() ? " open" : "") + '><summary>وحدات الدورة <span class="side-count">(الوحدة ' + ar(uIndex + 1) + " من " + ar(course.units.length) + ")</span></summary>" +
       '<nav aria-label="وحدات الدورة"><ol>' + course.units.map(function (u, idx) {
         var s = R.unitStatus(course.id, u);
         return '<li class="' + s + '"><a href="lesson.html?course=' + course.id + "&unit=" + u.id + '"' + (u.id === unit.id ? ' aria-current="page"' : "") + ">" +
           '<span class="dot" aria-hidden="true">' + (s === "done" ? "✓" : ar(idx + 1)) + "</span>" + u.title +
           '<span class="sr-only"> (' + R.statusLabel(s) + ")</span></a></li>";
-      }).join("") + "</ol></nav></aside>";
+      }).join("") + "</ol></nav></details></aside>";
+  }
+  // على الشاشات الصغيرة تُطوى قائمة الوحدات ليظهر الدرس أولًا، وتُحفظ حالة الفتح أثناء الصفحة
+  var sideState = null;
+  function sideOpen() {
+    if (sideState !== null) return sideState;
+    return !(window.matchMedia && window.matchMedia("(max-width: 920px)").matches);
+  }
+  // عند اتساع الشاشة (تدوير اللوحي أو تكبير النافذة) تُفتح القائمة تلقائيًا، وتُطوى عند الضيق
+  if (window.matchMedia) {
+    var narrowQ = window.matchMedia("(max-width: 920px)");
+    var onWidth = function () {
+      sideState = !narrowQ.matches;
+      var d = root.querySelector(".side-units"); if (d) d.open = sideState;
+    };
+    if (narrowQ.addEventListener) narrowQ.addEventListener("change", onWidth);
+    else if (narrowQ.addListener) narrowQ.addListener(onWidth);
   }
 
   var st = R.getUnit(course.id, unit.id);
@@ -62,7 +93,7 @@
     '<li><a href="course.html?id=' + course.id + '">' + course.title + '</a></li><li aria-current="page">الوحدة ' + ar(uIndex + 1) + "</li></ol></nav>" +
     '<div class="lesson-layout">' + sidebar() +
     '<div class="lesson-main">' +
-      '<header style="margin-bottom:1.25rem"><span class="eyebrow">الوحدة ' + ar(uIndex + 1) + " من " + ar(course.units.length) + " · " + ar(unit.minutes) + ' دقيقة</span>' +
+      '<header style="margin-bottom:1.25rem"><span class="eyebrow">الوحدة ' + ar(uIndex + 1) + " من " + ar(course.units.length) + "، " + ar(unit.minutes) + ' دقيقة</span>' + objTags("تخدم هذه الوحدة:") +
         '<h1 style="margin-bottom:.3rem">' + unit.title + '</h1><p class="lead" style="margin:0">' + unit.intro + "</p></header>" +
 
       '<section class="lesson-block" aria-labelledby="lesson-h"><h2 id="lesson-h"><span class="step">١</span>الدرس</h2>' +
@@ -70,8 +101,8 @@
         '<div class="read-row"><button type="button" class="btn ghost" id="read-btn" aria-pressed="false"></button><span id="read-msg" style="color:var(--muted);font-size:.92rem"></span></div>' +
       "</section>" +
 
-      '<section class="lesson-block" aria-labelledby="quiz-h"><h2 id="quiz-h"><span class="step">٢</span>' + (unit.final ? "الاختبار الختامي" : "اختبار الوحدة") + "</h2>" +
-        '<p style="color:var(--muted)">' + ar(unit.quiz.length) + " أسئلة. أجب عنها كلها ثم اضغط «تصحيح الاختبار» لترى نتيجتك وشرح كل إجابة.</p>" +
+      '<section class="lesson-block" aria-labelledby="quiz-h"><h2 id="quiz-h"><span class="step">٢</span>' + (unit.final ? "الاختبار الختامي" : "اختبار الوحدة") + "</h2>" + objTags("يقيس هذا الاختبار:") +
+        '<p style="color:var(--muted)">' + ar(unit.quiz.length) + " أسئلة. أجب عنها كلها ثم اضغط «تحقّق من إجاباتي» لترى نتيجتك وشرح كل إجابة.</p>" +
         '<div class="rule-box" id="rule-box"><strong>شرط إكمال الوحدة:</strong> ' + ruleText() + "</div>" +
         '<div id="quiz-area"></div>' +
       "</section>" +
@@ -106,6 +137,7 @@
 
   function refreshSide() {
     var side = root.querySelector(".lesson-side");
+    var d = side.querySelector(".side-units"); if (d) sideState = d.open;
     var tmp = document.createElement("div"); tmp.innerHTML = sidebar();
     side.replaceWith(tmp.firstChild);
   }
@@ -118,6 +150,7 @@
   if (slot && unit.activity) {
     var t = unit.activity.type;
     slot.className = "activity";
+    slot.insertAdjacentHTML("beforebegin", objTags("نشاط تطبيقي يخدم:"));
     if (t === "radar") radarActivity(slot);
     if (t === "classify") classifyActivity(slot, unit.activity);
     if (t === "scenarios") scenarioActivity(slot, unit.activity.items);
@@ -203,7 +236,7 @@
             d.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
             var fb = d.querySelector(".fb");
             fb.className = "fb " + (ok ? "ok" : "no");
-            fb.innerHTML = (ok ? "<strong>✓ صحيح.</strong> " : "<strong>✗ الإجابة: «" + act.options[it.a] + "».</strong> ") + it.why;
+            fb.innerHTML = (ok ? "<strong>✓ صحيح.</strong> " : "<strong>✗ الإجابة الصحيحة: «" + act.options[it.a] + "».</strong> ") + it.why;
             fb.setAttribute("tabindex", "-1"); if (answered + 1 < items.length) fb.focus({ preventScroll: true });
             answered++; if (ok) right++;
             if (answered === items.length) {
@@ -327,7 +360,7 @@
     if (s.last === undefined) return "";
     var done = R.unitStatus(course.id, unit) === "done";
     return '<div class="callout" style="margin-top:0"><strong>محاولتك السابقة:</strong> ' + ar(s.last) + " من " + ar(Q.length) +
-      " · أفضل نتيجة: " + ar(s.best) + " من " + ar(Q.length) + " · عدد المحاولات: " + ar(s.attempts || 1) +
+      (s.best !== undefined ? "، أفضل نتيجة: " + ar(s.best) + " من " + ar(Q.length) : "") + "، عدد المحاولات: " + ar(s.attempts || 1) +
       "<br><strong>حالة الوحدة:</strong> " + (done ? '<span class="pill ok">مكتملة ✓</span>' : '<span class="pill no">غير مكتملة</span> لم يتحقق شرط الإكمال بعد.') +
       (s.answers ? ' <button type="button" class="link-btn" id="review-prev">راجع إجاباتك السابقة</button>' : "") + "</div>";
   }
@@ -337,13 +370,13 @@
       '<form class="quiz-form" novalidate>' + Q.map(function (item, qi) {
         var name = "q" + qi;
         return '<div class="quiz-q"><div class="num">السؤال ' + ar(qi + 1) + " من " + ar(Q.length) +
-          (item.o ? ' · <span class="objective-tag">' + D.OBJECTIVES[item.o].tag + '</span><span class="sr-only">' + D.OBJECTIVES[item.o].name + "</span>" : "") + "</div>" +
+          (item.o ? '، <span class="objective-tag">' + D.OBJECTIVES[item.o].tag + '</span><span class="sr-only">' + D.OBJECTIVES[item.o].name + "</span>" : "") + "</div>" +
           "<fieldset><legend>" + item.q + "</legend>" + item.a.map(function (t, j) {
             return '<label class="opt"><input type="radio" name="' + name + '" value="' + j + '"><span><b aria-hidden="true">' + KEYS[j] + ")</b> " + t + "</span></label>";
           }).join("") + '</fieldset><div class="fb" tabindex="-1"></div></div>';
       }).join("") +
       '<p class="form-msg" role="alert"></p>' +
-      '<div class="btn-row" style="margin-top:0"><button type="submit" class="btn">تصحيح الاختبار</button></div></form>';
+      '<div class="btn-row" style="margin-top:0"><button type="submit" class="btn">تحقّق من إجاباتي</button></div></form>';
     var form = quizArea.querySelector("form");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -388,7 +421,7 @@
         : "✗ لم تحقق هذه المحاولة شرط الإكمال (" + ar(ev.needed) + " من " + ar(ev.total) + " على الأقل).";
     // ٢) حالة الوحدة (قد تكون مكتملة من محاولة سابقة)
     var statusLine = unitDone
-      ? (ev.passed || !save ? "حالة الوحدة: مكتملة ✓" : "حالة الوحدة: مكتملة ✓ (من محاولة سابقة حققت الشرط).")
+      ? (ev.passed || !save ? "حالة الوحدة: مكتملة ✓." : "حالة الوحدة: مكتملة ✓ (من محاولة سابقة حققت الشرط).")
       : "حالة الوحدة: غير مكتملة. راجع الشرح أدناه ثم أعد الاختبار.";
     // ٣) تحقق كل هدف على حدة
     var perHtml = "";
@@ -407,13 +440,13 @@
         '<span style="font-size:.9rem;color:var(--muted)">نتيجة المحاولة</span>' +
         '<b class="big">' + ar(score) + " من " + ar(Q.length) + "</b>" +
         '<p style="margin:.3rem 0 0;font-weight:600">' + attemptLine + "</p>" +
-        '<p style="margin:.2rem 0 0">' + statusLine + (s2.best !== undefined ? " · أفضل نتيجة: " + ar(s2.best) + " من " + ar(Q.length) : "") + "</p>" +
+        '<p style="margin:.2rem 0 0">' + statusLine + (s2.best !== undefined ? " أفضل نتيجة: " + ar(s2.best) + " من " + ar(Q.length) + "." : "") + "</p>" +
         perHtml +
       "</div>" +
       '<h3 style="margin-top:0">مراجعة الإجابات</h3>' +
       Q.map(function (item, qi) {
         var chosen = answers[qi], ok = chosen === item.c;
-        return '<div class="quiz-q ' + (ok ? "is-correct" : "is-wrong") + '"><div class="num">السؤال ' + ar(qi + 1) + (item.o ? ' · <span class="objective-tag">' + D.OBJECTIVES[item.o].tag + "</span>" : "") + "</div>" +
+        return '<div class="quiz-q ' + (ok ? "is-correct" : "is-wrong") + '"><div class="num">السؤال ' + ar(qi + 1) + (item.o ? '، <span class="objective-tag">' + D.OBJECTIVES[item.o].tag + "</span>" : "") + "</div>" +
           '<p style="font-weight:600;margin-bottom:.6rem">' + item.q + "</p>" +
           item.a.map(function (t, j) {
             var cls = j === item.c ? " right" : j === chosen ? " wrong" : "";
