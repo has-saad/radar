@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رادار — دليلك لتقويم مصادر المعلومات</title>
+  <meta name="description" content="موقع تعليمي يساعد طلاب السنة الأولى الجامعية على تقويم مصادر المعلومات الرقمية بمعايير RADAR وكشف المعلومات المضللة.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<main id="main">
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="reveal">
+        <span class="eyebrow">مسار تعليمي قصير · نحو ٤٠ دقيقة</span>
+        <h1>قبل أن تقتبس… <br>شغّل الرادار</h1>
+        <p class="lead">ليس كل ما يظهر في أول نتائج البحث يصلح مصدرًا لواجبك. في هذا الموقع تتعلم طريقة عملية من خمسة أسئلة تكشف بها المصدر الموثوق من غيره، وتتدرّب عليها بنفسك.</p>
+        <div class="btn-row">
+          <a class="btn" href="topic1.html">ابدأ المسار</a>
+          <a class="btn ghost" href="#how">كيف أستخدم الموقع؟</a>
+        </div>
+      </div>
+      <!-- رسم الرادار: الوسيط البصري للهوية -->
+      <svg viewBox="0 0 300 300" role="img" aria-label="رسم رادار يمسح المصادر ويضيء على المصدر الموثوق">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2A7F86" stop-opacity=".9"/><stop offset="1" stop-color="#2A7F86" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="140" fill="#1F3A5F"/>
+        <g fill="none" stroke="#7FC4C8" stroke-opacity=".5" stroke-width="1.5">
+          <circle cx="150" cy="150" r="105"/><circle cx="150" cy="150" r="70"/><circle cx="150" cy="150" r="35"/>
+          <line x1="10" y1="150" x2="290" y2="150"/><line x1="150" y1="10" x2="150" y2="290"/>
+        </g>
+        <g>
+          <path d="M150 150 L150 10 A140 140 0 0 1 271 80 Z" fill="url(#g)">
+            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="6s" repeatCount="indefinite"/>
+          </path>
+        </g>
+        <circle cx="205" cy="95" r="7" fill="#F2C14E"><animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="95" cy="200" r="5" fill="#C9D3DE" opacity=".7"/>
+        <circle cx="210" cy="215" r="5" fill="#C9D3DE" opacity=".7"/>
+        <circle cx="80" cy="105" r="5" fill="#C9D3DE" opacity=".7"/>
+      </svg>
+    </section>
+
+    <section class="grid grid-2">
+      <div class="card reveal">
+        <h2>لمن هذا الموقع؟</h2>
+        <table class="meta-table">
+          <tr><th>الفئة المستهدفة</th><td>طلاب السنة الأولى الجامعية الذين يكتبون أول تقاريرهم وأبحاثهم القصيرة.</td></tr>
+          <tr><th>الحاجة التعليمية</th><td>كثير من الطلاب يعتمدون على أول نتيجة في محرك البحث أو على منشورات منصات التواصل دون التحقق منها، فتدخل واجباتهم معلومات قديمة أو منحازة أو غير صحيحة. يحتاجون طريقة سريعة ومنظمة للحكم على المصدر قبل استخدامه.</td></tr>
+          <tr><th>المتطلب السابق</th><td>معرفة أساسية بالبحث في الإنترنت فقط.</td></tr>
+        </table>
+      </div>
+      <div class="card reveal">
+        <h2>ماذا ستتعلم؟</h2>
+        <p>بعد إنهاء المسار يُتوقع منك أن:</p>
+        <ul class="check-list">
+          <li><span class="objective-tag">هـ١</span>تطبّق معايير RADAR الخمسة على مصدر رقمي وتصدر حكمًا مبرَّرًا بقبوله أو رفضه، بدقة لا تقل عن ٨٠٪.</li>
+          <li><span class="objective-tag">هـ٢</span>تميّز بين الأنواع الثلاثة لاضطراب المعلومات (الخاطئة، والمضللة، والضارة) في أمثلة مقدَّمة، بدقة لا تقل عن ٨٠٪.</li>
+          <li><span class="objective-tag">هـ٣</span>ترتّب خطوات «القراءة الجانبية» للتحقق من جهة مجهولة، وتختار الخطوة المناسبة لموقف معيّن.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="reveal">
+      <h2>كيف تستخدم الموقع؟</h2>
+      <p>اتبع المسار بالترتيب. كل محطة قصيرة، وتظهر علامة <span style="color:var(--ok);font-weight:700">✓</span> بجانبها في القائمة بعد إنهائها، ويحفظ المتصفح تقدّمك تلقائيًا.</p>
+      <ol class="path">
+        <li><a href="topic1.html">معايير RADAR</a><p>المخطط التفاعلي للأسئلة الخمسة. ~١٠ د</p></li>
+        <li><a href="topic2.html">المعلومات المضللة</a><p>أنواعها وكيف تتحقق منها بالقراءة الجانبية. ~١٠ د</p></li>
+        <li><a href="activity.html">النشاط التطبيقي</a><p>قوّم مصادر حقيقية الشكل وصنّف أمثلة. ~١٠ د</p></li>
+        <li><a href="quiz.html">التقويم</a><p>٩ أسئلة بتغذية راجعة فورية ونتيجة لكل هدف. ~٧ د</p></li>
+        <li><a href="review.html">المراجعة</a><p>ملخص، ومصطلحات، وقائمة تحقق للطباعة. ~٣ د</p></li>
+      </ol>
+      <div class="callout"><strong>نصيحة:</strong> لا تقفز إلى التقويم مباشرة. النشاط التطبيقي مصمم ليكشف لك أخطاءك قبل أن تُقيَّم.</div>
+    </section>
+
+  </div>
+</main>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

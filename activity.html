@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>النشاط التطبيقي — رادار</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="activity">
+<main id="main">
+  <div class="wrap">
+
+    <section class="reveal">
+      <span class="eyebrow">النشاط التطبيقي · هـ١ و هـ٢</span>
+      <h1>دورك الآن: شغّل الرادار بنفسك</h1>
+      <p class="lead">النشاط من جزأين. في الجزء الأول تقوّم ثلاثة مصادر بمعايير RADAR، وفي الثاني تصنّف ستة مواقف إلى أنواع اضطراب المعلومات. بعد كل إجابة تظهر لك تغذية راجعة تشرح السبب.</p>
+      <div class="callout warn"><strong>ملاحظة:</strong> المصادر والجهات في هذا النشاط <strong>افتراضية</strong> صُمّمت لأغراض التدريب، ولا تمثل مواقع حقيقية.</div>
+    </section>
+
+    <!-- الجزء الأول -->
+    <section class="reveal" aria-labelledby="partA">
+      <h2 id="partA">الجزء الأول: قوّم المصدر <span class="objective-tag">هـ١</span></h2>
+      <div class="scenario-tabs" role="tablist" id="tabs"></div>
+      <div class="grid grid-2" style="align-items:start">
+        <div>
+          <p id="task-q" class="card" style="padding:1rem 1.2rem;margin-bottom:1rem"></p>
+          <div class="source-card" id="source"></div>
+        </div>
+        <form id="radar-form" novalidate>
+          <div id="criteria"></div>
+          <fieldset class="criterion" id="verdict-box">
+            <legend>حكمك النهائي</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="verdict" value="use"> استخدمه</label>
+              <label><input type="radio" name="verdict" value="caution"> استخدمه بحذر</label>
+              <label><input type="radio" name="verdict" value="reject"> اتركه</label>
+            </div>
+            <div class="fb" id="verdict-fb"></div>
+          </fieldset>
+          <p id="form-msg" role="alert" style="color:var(--bad);font-size:.92rem;min-height:1.4em"></p>
+          <div class="btn-row" style="margin-top:0">
+            <button type="submit" class="btn">تحقّق من إجاباتي</button>
+            <button type="button" class="btn ghost" id="next-scn" hidden>المصدر التالي ←</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- الجزء الثاني -->
+    <section class="reveal" aria-labelledby="partB">
+      <h2 id="partB">الجزء الثاني: صنّف الموقف <span class="objective-tag">هـ٢</span></h2>
+      <p>لكل موقف، اختر نوع اضطراب المعلومات. تذكّر السؤالين: هل المعلومة صحيحة؟ وهل قُصد بها الضرر؟</p>
+      <div id="sort"></div>
+      <div class="card" id="sort-summary" hidden></div>
+    </section>
+
+    <nav class="page-nav" aria-label="التنقل بين الصفحات">
+      <a class="btn ghost" href="topic2.html">→ الموضوع الثاني</a>
+      <a class="btn" href="quiz.html">التقويم ←</a>
+    </nav>
+
+  </div>
+</main>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var CRIT = [
+    { id: "r1", label: "R — الصلة", q: "هل يجيب المصدر عن سؤال الواجب؟" },
+    { id: "a1", label: "A — السلطة", q: "هل الكاتب أو الناشر معروف ومؤهل؟" },
+    { id: "d",  label: "D — التاريخ", q: "هل التاريخ مذكور ومناسب للموضوع؟" },
+    { id: "a2", label: "A — المظهر", q: "هل العرض مهني ويوثّق معلوماته؟" },
+    { id: "r2", label: "R — الغرض", q: "هل غرضه الإعلام لا البيع أو الدعاية؟" }
+  ];
+  var VERDICT = { use: "استخدمه", caution: "استخدمه بحذر", reject: "اتركه" };
+
+  var S = [
+    { tab: "المصدر ١", task: "سؤال الواجب: ما أثر الكافيين على تركيز الطلاب أثناء المذاكرة؟",
+      url: "https://www.taqa-plus-store.example/blog",
+      html: '<div class="headline">المشروب السحري الذي يرفع درجاتك ٣٠٪ في أسبوع!!</div>' +
+            '<div class="byline">بقلم: فريق التحرير · التاريخ: غير مذكور</div>' +
+            '<p>اكتشف العلماء أن تركيبتنا الفريدة من الكافيين والأعشاب تضاعف تركيزك وتجعلك تذاكر طوال الليل دون تعب. آلاف الطلاب جرّبوها!</p>' +
+            '<div class="banner">خصم ٥٠٪ لفترة محدودة — اطلب الآن</div>' +
+            '<p style="font-size:.85rem;color:var(--muted)">لا توجد مراجع.</p>',
+      key: { r1: "y", a1: "n", d: "n", a2: "n", r2: "n" }, verdict: "reject",
+      fb: {
+        r1: "صحيح أن موضوعه الكافيين والتركيز، فالصلة موجودة ظاهريًا.",
+        a1: "«فريق التحرير» في متجر ليس جهة علمية، ولا يوجد كاتب مختص.",
+        d: "لا يوجد تاريخ نشر، فلا تعرف مدى حداثة المعلومة.",
+        a2: "علامات تعجب، ونسبة «٣٠٪» بلا دليل، و«اكتشف العلماء» دون ذكر أي دراسة.",
+        r2: "الغرض تجاري واضح: لافتة الخصم وزر الطلب."
+      },
+      vfb: "اتركه: الصلة وحدها لا تكفي. ضعف السلطة والغرض التجاري يجعلانه غير صالح لواجب جامعي." },
+
+    { tab: "المصدر ٢", task: "سؤال الواجب: هل ترتبط قلة النوم بالتحصيل الدراسي لدى طلاب الجامعة؟",
+      url: "https://research.example-university.edu/news/sleep-gpa",
+      html: '<div class="headline">دراسة: قلة النوم ترتبط بانخفاض المعدل لدى طلاب السنة الأولى</div>' +
+            '<div class="byline">د. [اسم افتراضي]، أستاذة علم النفس التربوي · نُشر: ٢٠٢٥ · آخر تحديث: ٢٠٢٦</div>' +
+            '<p>يلخّص هذا المقال نتائج دراسة نُشرت في مجلة علمية محكّمة، تابعت عيّنة من طلاب السنة الأولى طوال فصل دراسي. ويناقش حدود الدراسة وما لا يمكن استنتاجه منها.</p>' +
+            '<p style="font-size:.85rem;color:var(--muted)">المرجع: رابط إلى الدراسة الأصلية في المجلة.</p>',
+      key: { r1: "y", a1: "y", d: "y", a2: "y", r2: "y" }, verdict: "use",
+      fb: {
+        r1: "يتناول سؤالك مباشرة: النوم والتحصيل لدى طلاب الجامعة.",
+        a1: "كاتبة مختصة باسم وصفة واضحين، والناشر جامعة.",
+        d: "حديث، وفيه تاريخ تحديث.",
+        a2: "يحيل إلى الدراسة الأصلية ويناقش حدودها، وهذه علامة جودة.",
+        r2: "الغرض إعلامي تعليمي، ولا يبيع شيئًا."
+      },
+      vfb: "استخدمه: المعايير الخمسة قوية. والأفضل أن ترجع أيضًا إلى الدراسة الأصلية المذكورة وتقتبس منها." },
+
+    { tab: "المصدر ٣", task: "سؤال الواجب: ما نسبة استخدام الهواتف الذكية بين الشباب اليوم؟",
+      url: "https://www.national-stats.example/reports/2012",
+      html: '<div class="headline">التقرير السنوي: استخدام الهواتف الذكية بين الشباب</div>' +
+            '<div class="byline">الهيئة الوطنية للإحصاء (جهة افتراضية) · نُشر: ٢٠١٢</div>' +
+            '<p>يعرض التقرير نتائج مسح وطني بمنهجية موضحة، مع جداول تفصيلية حسب العمر والمنطقة، ورابط لتحميل البيانات الخام.</p>',
+      key: { r1: "y", a1: "y", d: "n", a2: "y", r2: "y" }, verdict: "caution",
+      fb: {
+        r1: "يتناول موضوعك نفسه.",
+        a1: "جهة إحصائية رسمية، وهذه سلطة قوية.",
+        d: "عمره أكثر من عشر سنوات، وسؤالك عن «اليوم». استخدام الهواتف تغيّر كثيرًا منذ ذلك الوقت.",
+        a2: "منهجية موضحة وبيانات متاحة.",
+        r2: "الغرض إعلامي إحصائي."
+      },
+      vfb: "استخدمه بحذر: مصدر موثوق لكنه قديم بالنسبة إلى سؤالك. ابحث عن إصدار أحدث من الجهة نفسها، أو استخدمه للمقارنة التاريخية فقط." }
+  ];
+
+  var cur = 0, done = {};
+  var tabs = document.getElementById("tabs");
+  var form = document.getElementById("radar-form");
+  var nextBtn = document.getElementById("next-scn");
+
+  S.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.textContent = s.tab;
+    b.addEventListener("click", function () { render(i); });
+    tabs.appendChild(b);
+  });
+
+  function render(i) {
+    cur = i;
+    var s = S[i];
+    tabs.querySelectorAll("button").forEach(function (b, j) {
+      b.setAttribute("aria-selected", j === i ? "true" : "false");
+      b.textContent = S[j].tab + (done[j] ? " ✓" : "");
+    });
+    document.getElementById("task-q").innerHTML = "<strong>" + s.task + "</strong>";
+    document.getElementById("source").innerHTML =
+      '<div class="browser"><i></i><i></i><i></i><span>' + s.url + "</span></div>" +
+      '<div class="body">' + s.html + "</div>";
+    document.getElementById("criteria").innerHTML = CRIT.map(function (c) {
+      return '<fieldset class="criterion" data-id="' + c.id + '"><legend>' + c.label + "</legend>" +
+        '<div class="q">' + c.q + "</div>" +
+        '<div class="choice-row">' +
+          '<label><input type="radio" name="' + c.id + '" value="y"> نعم، قوي</label>' +
+          '<label><input type="radio" name="' + c.id + '" value="n"> لا، ضعيف</label>' +
+        '</div><div class="fb"></div></fieldset>';
+    }).join("");
+    document.getElementById("verdict-box").className = "criterion";
+    form.querySelectorAll('input[name="verdict"]').forEach(function (r) { r.checked = false; });
+    document.getElementById("form-msg").textContent = "";
+    nextBtn.hidden = true;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var s = S[cur], fd = new FormData(form), missing = 0, right = 0;
+    CRIT.forEach(function (c) { if (!fd.get(c.id)) missing++; });
+    if (!fd.get("verdict")) missing++;
+    if (missing) { document.getElementById("form-msg").textContent = "أجب عن كل المعايير والحكم النهائي أولًا (بقي " + Radar.ar(missing) + ")."; return; }
+    document.getElementById("form-msg").textContent = "";
+    CRIT.forEach(function (c) {
+      var box = form.querySelector('.criterion[data-id="' + c.id + '"]');
+      var ok = fd.get(c.id) === s.key[c.id];
+      if (ok) right++;
+      box.className = "criterion " + (ok ? "correct" : "wrong");
+      box.querySelector(".fb").innerHTML = (ok ? "✓ أحسنت. " : "✗ راجع هذا المعيار. ") + s.fb[c.id];
+    });
+    var vb = document.getElementById("verdict-box");
+    var vok = fd.get("verdict") === s.verdict;
+    if (vok) right++;
+    vb.className = "criterion " + (vok ? "correct" : "wrong");
+    document.getElementById("verdict-fb").innerHTML = (vok ? "✓ حكم صحيح. " : "✗ الحكم الأنسب: «" + VERDICT[s.verdict] + "». ") + s.vfb;
+    done[cur] = right;
+    Radar.mark("act-scn-" + cur, right);
+    tabs.querySelectorAll("button")[cur].textContent = s.tab + " ✓";
+    nextBtn.hidden = false;
+    nextBtn.textContent = cur < S.length - 1 ? "المصدر التالي ←" : "انتقل إلى الجزء الثاني ↓";
+    checkDone();
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (cur < S.length - 1) { render(cur + 1); document.getElementById("partA").scrollIntoView(); }
+    else document.getElementById("partB").scrollIntoView();
+  });
+
+  render(0);
+
+  /* ---------- الجزء الثاني ---------- */
+  var TYPES = { mis: "معلومات خاطئة", dis: "معلومات مضللة", mal: "معلومات ضارة" };
+  var ITEMS = [
+    { t: "طالب ينشر في مجموعة الدفعة جدول اختبارات العام الماضي، ظنًّا منه أنه جدول هذا الفصل.", a: "mis",
+      why: "المعلومة خاطئة (جدول قديم)، لكنه لم يقصد الضرر؛ أخطأ فقط." },
+    { t: "موقع يختلق خبرًا عن «إلغاء الاختبارات النهائية» ليجذب الزيارات ويربح من الإعلانات.", a: "dis",
+      why: "الخبر مختلَق عمدًا، والهدف التربّح بالخداع. خاطئة + نية ضرر." },
+    { t: "شخص ينشر رقم هاتف زميله الحقيقي وعنوان سكنه بعد خلاف بينهما.", a: "mal",
+      why: "المعلومات حقيقية، لكنها نُشرت لإيذاء صاحبها. صحيحة + نية ضرر." },
+    { t: "أمّ تعيد إرسال رسالة تقول إن الماء الدافئ بالليمون يقضي على أي فيروس، خوفًا على أبنائها.", a: "mis",
+      why: "المعلومة غير صحيحة علميًا، لكن نيتها الحماية لا الإضرار." },
+    { t: "حساب يصنع لقطة شاشة مزيفة لمحادثة منسوبة إلى شركة منافسة ليشوّه سمعتها.", a: "dis",
+      why: "محتوى مزيف صُنع عمدًا للإضرار بالمنافس." },
+    { t: "نشر صور حقيقية من مناسبة خاصة لموظف بهدف إحراجه أمام زملائه ومديره.", a: "mal",
+      why: "الصور حقيقية، لكن نشرها قُصد به الإحراج والأذى." }
+  ];
+  // ترتيب عشوائي حتى لا يتبع المتعلم نمطًا ثابتًا في الإجابات
+  for (var x = ITEMS.length - 1; x > 0; x--) { var y = Math.floor(Math.random() * (x + 1)); var tmp = ITEMS[x]; ITEMS[x] = ITEMS[y]; ITEMS[y] = tmp; }
+  var sortWrap = document.getElementById("sort"), answered = 0, sortRight = 0;
+  ITEMS.forEach(function (it, i) {
+    var d = document.createElement("div");
+    d.className = "sort-item";
+    d.innerHTML = "<p><strong>" + Radar.ar(i + 1) + ".</strong> " + it.t + "</p>" +
+      '<div class="choice-row">' + Object.keys(TYPES).map(function (k) {
+        return '<button type="button" data-k="' + k + '">' + TYPES[k] + "</button>";
+      }).join("") + '</div><div class="fb" aria-live="polite"></div>';
+    d.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (d.dataset.done) return;
+        d.dataset.done = "1";
+        var ok = b.dataset.k === it.a;
+        b.classList.add("picked");
+        d.classList.add(ok ? "correct" : "wrong");
+        d.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        d.querySelector(".fb").innerHTML = (ok ? "✓ صحيح. " : "✗ الإجابة: «" + TYPES[it.a] + "». ") + it.why;
+        answered++; if (ok) sortRight++;
+        if (answered === ITEMS.length) {
+          var box = document.getElementById("sort-summary");
+          box.hidden = false;
+          box.innerHTML = "<h3>نتيجتك في الجزء الثاني: " + Radar.ar(sortRight) + " من " + Radar.ar(ITEMS.length) + "</h3>" +
+            (sortRight >= 5 ? "<p>ممتاز، أنت جاهز للتقويم.</p>" : '<p>يُفضّل أن تراجع <a href="topic2.html">أنواع اضطراب المعلومات</a> قبل التقويم.</p>');
+          Radar.mark("act-sort", sortRight);
+          checkDone();
+        }
+      });
+    });
+    sortWrap.appendChild(d);
+  });
+
+  function checkDone() {
+    if (Object.keys(done).length === S.length && answered === ITEMS.length) Radar.mark("activityDone");
+  }
+})();
+</script>
+</body>
+</html>

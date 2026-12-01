@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الموضوع الأول: معايير RADAR — رادار</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="topic1">
+<main id="main">
+  <div class="wrap">
+
+    <section class="reveal">
+      <span class="eyebrow">الموضوع الأول · يخدم الهدف هـ١</span>
+      <h1>معايير RADAR: خمسة أسئلة قبل أن تثق بأي مصدر</h1>
+      <p class="lead">RADAR طريقة اقترحها Mandalios (2013) لمساعدة الطلاب على تقويم مصادر الإنترنت. كل حرف فيها سؤال تطرحه على المصدر، وإجاباتك مجتمعةً تحدد هل تستخدمه أم تتركه.</p>
+    </section>
+
+    <section class="reveal" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">المخطط التفاعلي</h2>
+      <p>اضغط على أي جزء من الرادار (أو على الأزرار تحته) لتعرف السؤال الذي يطرحه، وما الذي تبحث عنه في المصدر.</p>
+      <div class="radar-wrap">
+        <div>
+          <svg class="radar-svg" id="radar" viewBox="0 0 400 400" role="group" aria-label="مخطط معايير RADAR الخمسة"></svg>
+          <div class="radar-chips" id="radar-chips" role="group" aria-label="اختر معيارًا"></div>
+        </div>
+        <div class="card radar-panel" id="radar-panel" aria-live="polite">
+          <h3>ابدأ من أي معيار</h3>
+          <p>الحروف الخمسة هي الأحرف الأولى لكلمات إنجليزية: <b dir="ltr">Relevance, Authority, Date, Appearance, Reason</b>.</p>
+          <p class="example">لاحظ أن الأسئلة لا تُطرح بترتيب صارم؛ المهم أن تمرّ عليها كلها قبل أن تحكم.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>كيف تصدر حكمك النهائي؟</h2>
+      <div class="grid grid-3">
+        <div class="card"><h3 style="color:var(--ok)">استخدمه</h3><p>يجيب عن سؤالك، وكاتبه أو ناشره معروف ومختص، وتاريخه مناسب لموضوعك، ويوثّق معلوماته، وغرضه الإعلام لا البيع.</p></div>
+        <div class="card"><h3 style="color:var(--signal)">استخدمه بحذر</h3><p>مفيد لكن فيه نقطة ضعف واحدة يمكن تعويضها، مثل تاريخ قديم نسبيًا. تحقّق من المعلومة في مصدر ثانٍ قبل الاقتباس.</p></div>
+        <div class="card"><h3 style="color:var(--bad)">اتركه</h3><p>كاتب مجهول بلا جهة، أو غرض تجاري أو دعائي واضح، أو لا يوثّق ادعاءاته. ضعف «السلطة» أو «الغرض» وحده يكفي غالبًا لاستبعاده.</p></div>
+      </div>
+      <div class="callout warn"><strong>تنبيه:</strong> المظهر الاحترافي وحده لا يعني الموثوقية. المواقع المضللة قد تكون أجمل تصميمًا من المواقع العلمية. لا تجعل «المظهر» يغلب «السلطة» و«الغرض».</div>
+    </section>
+
+    <section class="reveal">
+      <h2>مثال محلول</h2>
+      <p>سؤال الواجب: <em>«ما أثر النوم على التحصيل الدراسي لدى الطلاب الجامعيين؟»</em> وجدت مقالًا بعنوان «٣ حبوب تجعلك تذاكر بلا نوم!» على مدونة متجر مكملات غذائية.</p>
+      <details class="fold"><summary>R — الصلة</summary><div class="fold-body">ضعيفة: المقال عن منتجات للسهر، لا عن العلاقة بين النوم والتحصيل.</div></details>
+      <details class="fold"><summary>A — السلطة</summary><div class="fold-body">ضعيفة: لا اسم للكاتب، والناشر متجر وليس جهة علمية أو صحية.</div></details>
+      <details class="fold"><summary>D — التاريخ</summary><div class="fold-body">غير مذكور، وهذه علامة سلبية إضافية.</div></details>
+      <details class="fold"><summary>A — المظهر</summary><div class="fold-body">عنوان مثير وعلامات تعجب وأزرار «اشترِ الآن» ولا مراجع.</div></details>
+      <details class="fold"><summary>R — الغرض</summary><div class="fold-body">تجاري: الهدف بيع المنتج.</div></details>
+      <div class="callout"><strong>الحكم:</strong> اتركه. ابحث بدلًا منه في قاعدة بيانات المكتبة الجامعية أو في موقع جهة صحية رسمية.</div>
+    </section>
+
+    <nav class="page-nav" aria-label="التنقل بين الصفحات">
+      <a class="btn ghost" href="index.html">→ الرئيسة</a>
+      <a class="btn" href="topic2.html">الموضوع الثاني ←</a>
+    </nav>
+
+  </div>
+</main>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var C = [
+    { k: "R", en: "Relevance", ar: "الصلة", color: "#2A7F86",
+      q: "هل تجيب هذه المعلومات عن سؤالي فعلًا؟",
+      look: ["هل يتناول المصدر موضوعك نفسه أم موضوعًا قريبًا منه؟", "هل مستوى العمق مناسب لواجب جامعي (لا سطحي جدًا ولا متخصص جدًا)؟", "لمن كُتب: لعامة الناس، أم لطلاب، أم لمتخصصين؟"],
+      ex: "تبحث عن أثر الشاشات على نوم المراهقين، فتجد مقالًا عن أثرها على البصر. قد يكون موثوقًا، لكنه غير ذي صلة." },
+    { k: "A", en: "Authority", ar: "السلطة", color: "#1F3A5F",
+      q: "من كتب هذا؟ وهل هو مؤهّل للحديث في الموضوع؟",
+      look: ["هل اسم الكاتب واضح؟ وما تخصصه أو خبرته؟", "ما الجهة الناشرة: جامعة، أم جهة حكومية، أم مجلة محكّمة، أم مدونة شخصية؟", "هل توجد صفحة «من نحن» أو وسيلة تواصل حقيقية؟"],
+      ex: "مقال عن لقاح كتبه طبيب أطفال ونشرته وزارة الصحة أقوى من منشور مجهول الكاتب تداولته الحسابات." },
+    { k: "D", en: "Date", ar: "التاريخ", color: "#9A6418",
+      q: "متى نُشر المصدر أو حُدِّث؟ وهل يهمّ ذلك في موضوعي؟",
+      look: ["ابحث عن تاريخ النشر وتاريخ آخر تحديث.", "في التقنية والطب والإحصاءات: الحداثة مهمة جدًا.", "في التاريخ والأدب: المصدر القديم قد يكون هو الأصل والأفضل."],
+      ex: "إحصاءات استخدام الإنترنت لعام ٢٠١٠ لا تصلح لوصف الوضع الحالي، أما نص تاريخي قديم فقد يكون مصدرًا أوليًا ثمينًا." },
+    { k: "A", en: "Appearance", ar: "المظهر", color: "#6B4E8A",
+      q: "هل يبدو المصدر جادًّا ومهنيًا في عرضه وتوثيقه؟",
+      look: ["هل يذكر مراجعه أو يربط بمصادر أصلية؟", "هل اللغة سليمة وخالية من الأخطاء الكثيرة؟", "هل يمتلئ بالإعلانات أو العناوين المثيرة وعلامات التعجب؟"],
+      ex: "مقال يقول «دراسات أثبتت…» دون أن يذكر أي دراسة، هو علامة ضعف حتى لو كان تصميم الموقع أنيقًا." },
+    { k: "R", en: "Reason", ar: "الغرض", color: "#A23B3B",
+      q: "لماذا كُتب هذا المصدر؟",
+      look: ["هل الغرض الإعلام والتعليم، أم الإقناع، أم البيع، أم الترفيه؟", "هل يعرض وجهات نظر متعددة أم جانبًا واحدًا فقط؟", "هل للناشر مصلحة في أن تصدّق ما يقول؟"],
+      ex: "دراسة عن فوائد مشروب يموّلها مصنع المشروب نفسه تستحق قراءة أكثر حذرًا." }
+  ];
+
+  var svg = document.getElementById("radar");
+  var panel = document.getElementById("radar-panel");
+  var chips = document.getElementById("radar-chips");
+  var NS = "http://www.w3.org/2000/svg";
+  var cx = 200, cy = 200, R = 180, r = 62;
+  var seen = {};
+
+  function pt(rad, ang) { return [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)]; }
+
+  C.forEach(function (c, i) {
+    var a0 = -Math.PI / 2 + (i * 2 * Math.PI) / 5, a1 = a0 + (2 * Math.PI) / 5;
+    var p1 = pt(R, a0), p2 = pt(R, a1), p3 = pt(r, a1), p4 = pt(r, a0);
+    var d = "M" + p1 + " A" + R + " " + R + " 0 0 1 " + p2 + " L" + p3 + " A" + r + " " + r + " 0 0 0 " + p4 + "Z";
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "seg"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+    g.setAttribute("aria-label", c.ar + " (" + c.en + ")");
+    var path = document.createElementNS(NS, "path"); path.setAttribute("d", d); path.setAttribute("fill", c.color);
+    var mid = (a0 + a1) / 2, lp = pt((R + r) / 2, mid);
+    var t1 = document.createElementNS(NS, "text");
+    t1.setAttribute("x", lp[0]); t1.setAttribute("y", lp[1] - 6); t1.setAttribute("text-anchor", "middle");
+    t1.setAttribute("font-size", "30"); t1.setAttribute("direction", "ltr"); t1.textContent = c.k;
+    var t2 = document.createElementNS(NS, "text");
+    t2.setAttribute("x", lp[0]); t2.setAttribute("y", lp[1] + 22); t2.setAttribute("text-anchor", "middle");
+    t2.setAttribute("font-size", "17"); t2.textContent = c.ar;
+    g.appendChild(path); g.appendChild(t1); g.appendChild(t2);
+    g.addEventListener("click", function () { show(i); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i); } });
+    svg.appendChild(g);
+
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span dir="ltr">' + c.k + "</span> " + c.ar;
+    b.addEventListener("click", function () { show(i); });
+    chips.appendChild(b);
+  });
+
+  var center = document.createElementNS(NS, "g");
+  center.innerHTML = '<circle cx="200" cy="200" r="56" fill="#F6F4EF"/>' +
+    '<text x="200" y="196" text-anchor="middle" font-size="24" font-weight="700" fill="#1F3A5F" direction="ltr">RADAR</text>' +
+    '<text x="200" y="222" text-anchor="middle" font-size="14" fill="#5B6B7C" id="seen-count">٠ من ٥</text>';
+  svg.appendChild(center);
+
+  function show(i) {
+    var c = C[i];
+    seen[i] = true;
+    var n = Object.keys(seen).length;
+    document.getElementById("seen-count").textContent = Radar.ar(n) + " من ٥";
+    svg.classList.add("has-active");
+    svg.querySelectorAll(".seg").forEach(function (s, j) { s.classList.toggle("active", j === i); });
+    chips.querySelectorAll("button").forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    panel.innerHTML =
+      '<h3><span class="letter" style="background:' + c.color + '" dir="ltr">' + c.k + "</span>" + c.ar +
+      ' <small style="color:var(--muted);font-weight:400;margin-inline-start:.4rem" dir="ltr">' + c.en + "</small></h3>" +
+      '<p><strong>السؤال:</strong> ' + c.q + "</p>" +
+      "<strong>ابحث عن:</strong><ul>" + c.look.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>" +
+      '<div class="example"><strong>مثال:</strong> ' + c.ex + "</div>" +
+      (n === 5 ? '<p style="margin-top:1rem;color:var(--ok);font-weight:600">✓ استعرضت المعايير الخمسة كلها.</p>' : "");
+  }
+})();
+</script>
+</body>
+</html>
