@@ -2,9 +2,12 @@
    رادار — نظام التصميم
    مقرر: الإنترنت والتعليم
    ===================================================== */
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/IBMPlexSansArabic-Regular.woff") format("woff"), url("../fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/IBMPlexSansArabic-SemiBold.woff") format("woff"), url("../fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/IBMPlexSansArabic-Bold.woff") format("woff"), url("../fonts/IBMPlexSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/IBMPlexSansArabic-Regular.woff2") format("woff2"), url("../fonts/IBMPlexSansArabic-Regular.woff") format("woff"), url("../fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2"), url("../fonts/IBMPlexSansArabic-SemiBold.woff") format("woff"), url("../fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/IBMPlexSansArabic-Bold.woff2") format("woff2"), url("../fonts/IBMPlexSansArabic-Bold.woff") format("woff"), url("../fonts/IBMPlexSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+/* خطوط احتياطية معدّلة المقاس لتطابق Plex Arabic، فلا يتحرك المحتوى عند تبديل الخط */
+@font-face { font-family: "Plex Fallback T"; src: local("Tahoma"); size-adjust: 95.7%; ascent-override: 113.3%; descent-override: 43.4%; line-gap-override: 0%; }
+@font-face { font-family: "Plex Fallback A"; src: local("Arial"), local("ArialMT"); size-adjust: 118.3%; ascent-override: 91.7%; descent-override: 35.1%; line-gap-override: 0%; }
 
 :root {
   --bg: #F2F5F7;            /* ورق بارد بدل الكريمي */
@@ -45,7 +48,7 @@ html { -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: "Plex Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-family: "Plex Arabic", "Plex Fallback T", "Plex Fallback A", sans-serif;
   font-size: 1.0625rem; line-height: 1.85;
   text-rendering: optimizeLegibility;
   overflow-wrap: break-word;
@@ -68,6 +71,8 @@ ul, ol { padding-inline-start: 1.3rem; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
 main { padding: 2rem 0 4rem; display: block; }
 main:focus { outline: none; }
+/* يحجز مساحة للمحتوى الذي يبنيه JavaScript فلا يقفز التذييل للأعلى ثم ينزل */
+html.js #lesson-root, html.js #course-root { min-height: 100vh; }
 
 /* ---------- الترويسة والتنقل ---------- */
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
@@ -457,7 +462,7 @@ details.fold .fold-body { padding: 0 1.2rem 1rem; }
 .figure { margin: 1.25rem 0; }
 .figure figcaption { font-size: .86rem; color: var(--muted); text-align: center; margin-top: .4rem; }
 .flow-svg { width: 100%; height: auto; display: block; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.flow-svg text { font-family: "Plex Arabic", sans-serif; }
+.flow-svg text { font-family: "Plex Arabic", "Plex Fallback T", "Plex Fallback A", sans-serif; }
 details.fold summary .verdict-mini.ok { background: var(--ok-soft); color: var(--ok-ink); }
 details.fold summary .verdict-mini.mid { background: var(--signal-soft); color: var(--signal-ink); }
 .unit-summary { background: var(--primary); color: #fff; border-radius: var(--radius); padding: 1.5rem 1.6rem; margin-bottom: 1.25rem; }
@@ -661,3 +666,7 @@ main section + section { margin-top: 3.5rem; }
 .notfound .nf-art { width: 110px; height: 110px; margin: 0 auto 1.2rem; display: block; }
 .notfound .lead { margin-inline: auto; }
 .nf-links { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+/* الجداول المتمررة قابلة للتركيز بلوحة المفاتيح (WCAG 2.1.1) */
+.table-scroll:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+/* عناوين البطاقات في الدروس: مستوى h3 للتسلسل الصحيح، بالحجم واللون البصريين لـ h4 السابقين */
+.lesson-block h3.card-title { font-size: 1.05rem; margin: 0 0 .4rem; color: var(--primary); }

@@ -19,7 +19,9 @@
   <meta property="og:image:alt" content="منصة رادار: تعلّم كيف تميّز المعلومة الموثوقة، مع رسم رادار وحروف RADAR الخمسة">
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.className = "js";</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="preload" href="assets/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexSansArabic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=14">
 </head>
 <body>
 <!-- header:start courses -->
@@ -39,10 +41,10 @@
     </nav>
   </div>
 </header>
-<div class="progress-strip">
+<div class="progress-strip" role="region" aria-label="تقدّمك في المنصة">
   <div class="wrap">
     <span id="progress-text">تقدّمك في المنصة</span>
-    <div class="progress-bar" role="progressbar" aria-label="تقدّمك في المنصة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <div class="progress-bar" role="progressbar" aria-label="نسبة إنجاز الوحدات" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <span class="storage-note" id="storage-note" hidden></span>
   </div>
 </div>
@@ -72,10 +74,10 @@
   </div>
 </footer>
 <!-- footer:end -->
-<script src="assets/js/data.js?v=12"></script>
-<script src="assets/js/app.js?v=12"></script>
+<script defer src="assets/js/data.js?v=14"></script>
+<script defer src="assets/js/app.js?v=14"></script>
 <script>
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
   "use strict";
   var R = window.Radar, D = R.data, ar = R.ar;
   var root = document.getElementById("course-root");
@@ -143,7 +145,7 @@
     '<div class="notice" style="margin-top:2rem"><span aria-hidden="true">ⓘ</span><p style="margin:0">هذه الدورة جزء من نموذج تعليمي جامعي، ولا تُمنح عند إكمالها أي شهادة أو اعتماد رسمي.</p></div>';
 
   R.reveal(root);
-})();
+});
 </script>
 </body>
 </html>

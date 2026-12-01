@@ -19,7 +19,9 @@
   <meta property="og:image:alt" content="منصة رادار: تعلّم كيف تميّز المعلومة الموثوقة، مع رسم رادار وحروف RADAR الخمسة">
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.className = "js";</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="preload" href="assets/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexSansArabic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=14">
 </head>
 <body>
 <!-- header:start faq -->
@@ -39,10 +41,10 @@
     </nav>
   </div>
 </header>
-<div class="progress-strip">
+<div class="progress-strip" role="region" aria-label="تقدّمك في المنصة">
   <div class="wrap">
     <span id="progress-text">تقدّمك في المنصة</span>
-    <div class="progress-bar" role="progressbar" aria-label="تقدّمك في المنصة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <div class="progress-bar" role="progressbar" aria-label="نسبة إنجاز الوحدات" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <span class="storage-note" id="storage-note" hidden></span>
   </div>
 </div>
@@ -50,13 +52,13 @@
 <!-- header:end -->
 <main id="main" tabindex="-1">
   <div class="wrap" style="max-width:900px">
-    <section aria-labelledby="page-title">
+    <section>
       <span class="eyebrow">الأسئلة والملاحظات</span>
       <h1 id="page-title">الأسئلة الشائعة</h1>
       <p class="lead">إجابات مختصرة عن أكثر ما قد تسأل عنه، ونموذج لتدوين ملاحظاتك عن المنصة.</p>
     </section>
 
-    <section class="faq" style="margin-top:1.5rem" aria-label="الأسئلة الشائعة">
+    <section class="faq" style="margin-top:1.5rem" aria-label="قائمة الأسئلة الشائعة">
       <details><summary>هل أحتاج إلى إنشاء حساب؟</summary><div class="ans"><p>لا. المنصة تعمل دون حساب أو تسجيل، ولا تطلب أي بيانات شخصية.</p></div></details>
       <details><summary>أين يُحفظ تقدّمي؟</summary><div class="ans"><p>في متصفحك على جهازك فقط (التخزين المحلي). لا يُرسل أي شيء إلى خادم. إذا غيّرت الجهاز أو المتصفح، أو مسحت بيانات التصفح، أو استخدمت التصفح الخاص، فلن يظهر تقدّمك السابق. يمكنك مسح تقدّمك يدويًا من رابط «أعد ضبط التقدّم» أسفل كل صفحة.</p></div></details>
       <details><summary>كيف تُحسب نسبة الإنجاز؟</summary><div class="ans"><p>تكتمل الوحدة العادية عند الإجابة الصحيحة عن ثلثي أسئلة اختبارها على الأقل. أما الاختبار الختامي فيكتمل فقط عند تحقيق معيار الإتقان (٨٠٪) في كل هدف من الأهداف الثلاثة على حدة، ولا يكفي المجموع الكلي. نسبة إنجاز الدورة = الوحدات المكتملة ÷ عدد وحداتها، ونسبة المسار = الوحدات المكتملة في دوراته ÷ مجموع وحداتها.</p></div></details>
@@ -123,10 +125,10 @@
   </div>
 </footer>
 <!-- footer:end -->
-<script src="assets/js/data.js?v=12"></script>
-<script src="assets/js/app.js?v=12"></script>
+<script defer src="assets/js/data.js?v=14"></script>
+<script defer src="assets/js/app.js?v=14"></script>
 <script>
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
   "use strict";
   var R = window.Radar, esc = R.esc;
   var form = document.getElementById("fb-form"), status = document.getElementById("fb-status"), list = document.getElementById("saved-notes");
@@ -183,7 +185,7 @@
     render();
   });
   render();
-})();
+});
 </script>
 </body>
 </html>

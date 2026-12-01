@@ -220,6 +220,6 @@
   if (!persistent) showStorageNote();
   renderProgress();
   applyMotionPreference();
-  document.addEventListener("DOMContentLoaded", function () { window.Radar.reveal(); });
-  if (document.readyState !== "loading") window.Radar.reveal();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { window.Radar.reveal(); });
+  else window.Radar.reveal();
 })();

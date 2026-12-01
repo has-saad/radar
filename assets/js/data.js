@@ -287,9 +287,9 @@ window.RADAR_DATA = (function () {
           lesson: `
 <p>يقسّم Wardle و Derakhshan (2017) المحتوى الإشكالي بحسب سؤالين: <strong>هل المعلومة صحيحة أم خاطئة؟</strong> و<strong>هل هناك نية لإلحاق الضرر؟</strong></p>
 <div class="grid grid-3">
-  <article class="card type-card" style="--c:#1F6B71"><h4>المعلومات الخاطئة</h4><div class="axis"><span class="ltr">Misinformation</span><span>خاطئة</span><span>دون نية ضرر</span></div><p>معلومة غير صحيحة ينشرها شخص يظنها صحيحة.</p><p class="mini-example"><strong>مثال:</strong> قريبك يعيد إرسال «نصيحة صحية» خاطئة بنية طيبة.</p></article>
-  <article class="card type-card" style="--c:#A23B3B"><h4>المعلومات المضللة</h4><div class="axis"><span class="ltr">Disinformation</span><span>خاطئة</span><span>بنية ضرر</span></div><p>معلومة غير صحيحة تُصنع وتُنشر عمدًا للخداع أو التربّح أو الإضرار.</p><p class="mini-example"><strong>مثال:</strong> صورة مفبركة لتصريح لم يقله مسؤول، لإثارة الغضب.</p></article>
-  <article class="card type-card" style="--c:#855510"><h4>المعلومات الضارة</h4><div class="axis"><span class="ltr">Malinformation</span><span>صحيحة</span><span>بنية ضرر</span></div><p>معلومة حقيقية تُنشر خارج سياقها أو تُكشف عمدًا لإيذاء شخص أو جهة.</p><p class="mini-example"><strong>مثال:</strong> نشر رسائل خاصة حقيقية لزميل بقصد التشهير.</p></article>
+  <article class="card type-card" style="--c:#1F6B71"><h3 class="card-title">المعلومات الخاطئة</h3><div class="axis"><span class="ltr">Misinformation</span><span>خاطئة</span><span>دون نية ضرر</span></div><p>معلومة غير صحيحة ينشرها شخص يظنها صحيحة.</p><p class="mini-example"><strong>مثال:</strong> قريبك يعيد إرسال «نصيحة صحية» خاطئة بنية طيبة.</p></article>
+  <article class="card type-card" style="--c:#A23B3B"><h3 class="card-title">المعلومات المضللة</h3><div class="axis"><span class="ltr">Disinformation</span><span>خاطئة</span><span>بنية ضرر</span></div><p>معلومة غير صحيحة تُصنع وتُنشر عمدًا للخداع أو التربّح أو الإضرار.</p><p class="mini-example"><strong>مثال:</strong> صورة مفبركة لتصريح لم يقله مسؤول، لإثارة الغضب.</p></article>
+  <article class="card type-card" style="--c:#855510"><h3 class="card-title">المعلومات الضارة</h3><div class="axis"><span class="ltr">Malinformation</span><span>صحيحة</span><span>بنية ضرر</span></div><p>معلومة حقيقية تُنشر خارج سياقها أو تُكشف عمدًا لإيذاء شخص أو جهة.</p><p class="mini-example"><strong>مثال:</strong> نشر رسائل خاصة حقيقية لزميل بقصد التشهير.</p></article>
 </div>
 <h3>جدول التصنيف</h3>
 <div class="card">
@@ -344,8 +344,8 @@ window.RADAR_DATA = (function () {
           intro: "كثير من المحتوى المضلل يخلط الرأي بالحقيقة، ويعتمد على إثارة المشاعر.",
           lesson: `
 <div class="grid grid-2">
-  <div class="card"><h4>الحقيقة (معلومة واقعية)</h4><p>عبارة يمكن التحقق منها بالرجوع إلى دليل أو مصدر: رقم، أو تاريخ، أو حدث، أو نتيجة دراسة. قد تكون صحيحة أو خاطئة، لكن <strong>يمكن فحصها</strong>.</p></div>
-  <div class="card"><h4>الرأي</h4><p>عبارة تعبّر عن تقييم أو تفضيل أو حكم شخصي، وكثيرًا ما تحتوي كلمات مثل: أفضل، أسوأ، يجب، رائع، فاشل. لا تُثبَت ولا تُنفى بدليل واحد.</p></div>
+  <div class="card"><h3 class="card-title">الحقيقة (معلومة واقعية)</h3><p>عبارة يمكن التحقق منها بالرجوع إلى دليل أو مصدر: رقم، أو تاريخ، أو حدث، أو نتيجة دراسة. قد تكون صحيحة أو خاطئة، لكن <strong>يمكن فحصها</strong>.</p></div>
+  <div class="card"><h3 class="card-title">الرأي</h3><p>عبارة تعبّر عن تقييم أو تفضيل أو حكم شخصي، وكثيرًا ما تحتوي كلمات مثل: أفضل، أسوأ، يجب، رائع، فاشل. لا تُثبَت ولا تُنفى بدليل واحد.</p></div>
 </div>
 <div class="callout warn"><strong>قاعدة عملية:</strong> كلما قرأت ادعاءً واقعيًا فاسأل: ما مصدره؟ هل أستطيع الوصول إليه والتحقق منه؟ ولا تتعامل مع الرأي كأنه دليل.</div>
 <h3>نشاط: حقيقة أم رأي؟</h3>
