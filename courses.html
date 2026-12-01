@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الدورات — منصة رادار</title>
+  <meta name="description" content="تصفّح دورات منصة رادار في تقييم المصادر والتحقق من المعلومات، وابحث فيها وصفِّها حسب التصنيف والمستوى.">
+  <meta name="theme-color" content="#1F3A5F">
+  <script>document.documentElement.className = "js";</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<!-- header:start courses -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="#1F3A5F"/><circle cx="20" cy="20" r="12" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><circle cx="20" cy="20" r="6" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#2A7F86" opacity=".85"/><circle cx="27" cy="12" r="2.2" fill="#F2C14E"/></svg><span>رادار<small>منصة دورات تقييم المعلومات</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> القائمة</button>
+    <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيس">
+      <ul>
+        <li><a href="index.html">الرئيسة</a></li>
+        <li><a href="courses.html" aria-current="page">الدورات</a></li>
+        <li><a href="paths.html">المسارات</a></li>
+        <li><a href="review.html">المراجعة والمراجع</a></li>
+        <li><a href="faq.html">الأسئلة والملاحظات</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="progress-strip">
+  <div class="wrap">
+    <span id="progress-text">تقدّمك في المنصة</span>
+    <div class="progress-bar" role="progressbar" aria-label="تقدّمك في المنصة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <span class="storage-note" id="storage-note" hidden></span>
+  </div>
+</div>
+<!-- header:end -->
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <section aria-labelledby="page-title">
+      <span class="eyebrow">الدورات</span>
+      <h1 id="page-title">كل الدورات</h1>
+      <p class="lead">ابحث بالكلمات، أو صفِّ الدورات حسب التصنيف والمستوى. تظهر نسبة إنجازك على كل دورة بدأتها.</p>
+    </section>
+
+    <section aria-label="البحث والتصفية" style="margin-top:1.5rem">
+      <form class="filters" id="filters" role="search" aria-label="البحث في الدورات">
+        <div class="field f-search">
+          <label for="q">ابحث في الدورات</label>
+          <input id="q" name="q" type="search" placeholder="مثال: القراءة الجانبية، المصدر الأولي…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cat">التصنيف</label>
+          <select id="cat" name="cat"><option value="">كل التصنيفات</option></select>
+        </div>
+        <div class="field">
+          <label for="lvl">المستوى</label>
+          <select id="lvl" name="lvl"><option value="">كل المستويات</option></select>
+        </div>
+        <div class="f-actions"><button type="reset" class="btn ghost">مسح التصفية</button></div>
+      </form>
+      <p class="results-line" id="results-line" role="status" aria-live="polite"></p>
+      <div class="course-grid" id="course-list"><noscript><p>عرض الدورات يحتاج إلى تفعيل JavaScript في المتصفح.</p></noscript></div>
+    </section>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>منصة رادار</strong> — دورات تعليمية في تقييم مصداقية المعلومات بمعايير RADAR وكشف المعلومات المضللة. نموذج تعليمي جامعي لا يمنح شهادات.
+      <dl>
+        <dt>إعداد</dt><dd>هاشم سعد البشري<br>عدنان عبدالولي الغانمي</dd>
+        <dt>المقرر</dt><dd>الإنترنت والتعليم</dd>
+      </dl>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#team">فريق المشروع</a>
+      <a href="review.html#refs">المراجع</a>
+      <a href="faq.html">الأسئلة والملاحظات</a>
+      <button type="button" class="link-btn" id="reset-progress">إعادة ضبط التقدّم</button>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+(function () {
+  "use strict";
+  var R = window.Radar, D = R.data;
+  var form = document.getElementById("filters");
+  var q = document.getElementById("q"), cat = document.getElementById("cat"), lvl = document.getElementById("lvl");
+  Object.keys(D.CATEGORIES).forEach(function (k) { cat.insertAdjacentHTML("beforeend", '<option value="' + k + '">' + D.CATEGORIES[k].label + "</option>"); });
+  Object.keys(D.LEVELS).forEach(function (k) { lvl.insertAdjacentHTML("beforeend", '<option value="' + k + '">' + D.LEVELS[k].label + "</option>"); });
+
+  // قراءة التصفية من الرابط (مثل courses.html?cat=verify)
+  if (D.CATEGORIES[R.param("cat")]) cat.value = R.param("cat");
+  if (D.LEVELS[R.param("lvl")]) lvl.value = R.param("lvl");
+  if (R.param("q")) q.value = R.param("q");
+
+  // تطبيع النص العربي للبحث: إزالة التشكيل وتوحيد الهمزات والتاء المربوطة
+  function norm(s) {
+    return String(s).toLowerCase()
+      .replace(/[ً-ْـ]/g, "")
+      .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+  }
+  function haystack(c) {
+    var parts = [c.title, c.short, c.description, D.CATEGORIES[c.category].label, D.LEVELS[c.level].label].concat(c.objectives);
+    c.units.forEach(function (u) { parts.push(u.title, u.intro); });
+    return norm(parts.join(" "));
+  }
+
+  function render() {
+    var terms = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+    var list = D.COURSES.filter(function (c) {
+      if (cat.value && c.category !== cat.value) return false;
+      if (lvl.value && c.level !== lvl.value) return false;
+      var h = haystack(c);
+      return terms.every(function (t) { return h.indexOf(t) !== -1; });
+    }).sort(function (a, b) { return D.LEVELS[a.level].order - D.LEVELS[b.level].order; });
+    var out = document.getElementById("course-list");
+    out.innerHTML = list.length ? list.map(function (c) { return R.courseCard(c, { headingLevel: 2 }); }).join("")
+      : '<div class="empty-state"><p><strong>لا توجد دورات تطابق بحثك.</strong></p><p style="margin:0">جرّب كلمات أخرى أو <button type="button" class="link-btn" id="clear-inline">امسح التصفية</button>.</p></div>';
+    document.getElementById("results-line").textContent = "عدد النتائج: " + R.ar(list.length) + " من " + R.ar(D.COURSES.length) + " دورات";
+    var clr = document.getElementById("clear-inline");
+    if (clr) clr.addEventListener("click", function () { form.reset(); render(); q.focus(); });
+    // تحديث الرابط دون إعادة التحميل ليمكن مشاركة نتيجة التصفية
+    var params = [];
+    if (q.value.trim()) params.push("q=" + encodeURIComponent(q.value.trim()));
+    if (cat.value) params.push("cat=" + cat.value);
+    if (lvl.value) params.push("lvl=" + lvl.value);
+    try { history.replaceState(null, "", params.length ? "?" + params.join("&") : location.pathname); } catch (e) { /* تجاهل */ }
+  }
+  q.addEventListener("input", render);
+  cat.addEventListener("change", render);
+  lvl.addEventListener("change", render);
+  form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  form.addEventListener("reset", function () { setTimeout(render, 0); });
+  render();
+})();
+</script>
+</body>
+</html>

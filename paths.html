@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المسارات التعليمية — منصة رادار</title>
+  <meta name="description" content="مسارات تعليمية تجمع دورات منصة رادار بالترتيب لتحقيق هدف تعلّم واضح، مع نسبة إنجاز لكل مسار.">
+  <meta name="theme-color" content="#1F3A5F">
+  <script>document.documentElement.className = "js";</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<!-- header:start paths -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="#1F3A5F"/><circle cx="20" cy="20" r="12" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><circle cx="20" cy="20" r="6" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#2A7F86" opacity=".85"/><circle cx="27" cy="12" r="2.2" fill="#F2C14E"/></svg><span>رادار<small>منصة دورات تقييم المعلومات</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> القائمة</button>
+    <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيس">
+      <ul>
+        <li><a href="index.html">الرئيسة</a></li>
+        <li><a href="courses.html">الدورات</a></li>
+        <li><a href="paths.html" aria-current="page">المسارات</a></li>
+        <li><a href="review.html">المراجعة والمراجع</a></li>
+        <li><a href="faq.html">الأسئلة والملاحظات</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="progress-strip">
+  <div class="wrap">
+    <span id="progress-text">تقدّمك في المنصة</span>
+    <div class="progress-bar" role="progressbar" aria-label="تقدّمك في المنصة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <span class="storage-note" id="storage-note" hidden></span>
+  </div>
+</div>
+<!-- header:end -->
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <section aria-labelledby="page-title">
+      <span class="eyebrow">المسارات</span>
+      <h1 id="page-title">المسارات التعليمية</h1>
+      <p class="lead">المسار مجموعة دورات مرتّبة من المستوى المبتدئ إلى الأعلى، لتحقيق هدف تعلّم محدد. ابدأ بالدورة الأولى وتابع بالترتيب، وتظهر نسبة إنجازك لكل مسار.</p>
+    </section>
+    <section style="margin-top:2rem" aria-label="قائمة المسارات" id="path-list"><noscript><p>عرض المسارات يحتاج إلى تفعيل JavaScript.</p></noscript></section>
+    <div class="notice" style="margin-top:2rem"><span aria-hidden="true">ⓘ</span><p style="margin:0">المسارات تضم الدورات المتاحة فعلًا في المنصة فقط. إكمال المسار لا يمنح شهادة أو اعتمادًا رسميًا؛ المنصة نموذج تعليمي جامعي.</p></div>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>منصة رادار</strong> — دورات تعليمية في تقييم مصداقية المعلومات بمعايير RADAR وكشف المعلومات المضللة. نموذج تعليمي جامعي لا يمنح شهادات.
+      <dl>
+        <dt>إعداد</dt><dd>هاشم سعد البشري<br>عدنان عبدالولي الغانمي</dd>
+        <dt>المقرر</dt><dd>الإنترنت والتعليم</dd>
+      </dl>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#team">فريق المشروع</a>
+      <a href="review.html#refs">المراجع</a>
+      <a href="faq.html">الأسئلة والملاحظات</a>
+      <button type="button" class="link-btn" id="reset-progress">إعادة ضبط التقدّم</button>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var R = window.Radar, D = R.data, ar = R.ar;
+  document.getElementById("path-list").innerHTML = D.PATHS.map(function (p) {
+    var pr = R.pathProgress(p);
+    var nextC = null;
+    p.courses.forEach(function (cid) { var c = D.course(cid); if (!nextC && c && !R.courseProgress(c).complete) nextC = c; });
+    return '<article class="path-card reveal" id="' + p.id + '" aria-labelledby="' + p.id + '-t">' +
+      '<div class="path-head"><div style="flex:1;min-width:240px">' +
+        '<h2 id="' + p.id + '-t" style="margin-bottom:.2rem">' + p.title + "</h2>" +
+        '<p style="color:var(--muted);margin-bottom:.6rem">' + p.levels + " · " + ar(p.courses.length) + " دورات · " + ar(pr.total) + " وحدات</p>" +
+        "<p><strong>هدف المسار:</strong> " + p.goal + "</p>" +
+        '<p style="margin:0"><strong>لمن؟</strong> ' + p.who + "</p>" +
+      '</div><div class="pct"><b>' + ar(pr.pct) + "٪</b>" + R.progressBar(pr.pct, "نسبة إنجاز " + p.title) +
+        '<span style="font-size:.85rem;color:var(--muted)">' + ar(pr.done) + " من " + ar(pr.total) + " وحدات</span></div></div>" +
+      '<ol class="path-steps">' + p.courses.map(function (cid, i) {
+        var c = D.course(cid), cp = R.courseProgress(c);
+        return '<li class="' + (cp.complete ? "complete" : "") + '"><span class="num" aria-hidden="true">' + (cp.complete ? "✓" : ar(i + 1)) + "</span>" +
+          '<div><a href="course.html?id=' + c.id + '">' + c.title + '</a><div style="font-size:.88rem;color:var(--muted)">المستوى: ' + D.LEVELS[c.level].label + " · " + ar(c.minutes) + " دقيقة · " + ar(c.units.length) + " وحدات</div></div>" +
+          '<div class="side">' + R.progressBar(cp.pct, "نسبة إنجاز " + c.title) + (cp.complete ? "مكتملة" : cp.started ? "أنجزت " + ar(cp.pct) + "٪" : "لم تبدأ") + "</div></li>";
+      }).join("") + "</ol>" +
+      '<div class="btn-row">' + (nextC ? '<a class="btn" href="course.html?id=' + nextC.id + '">' + (pr.done ? "تابع المسار: " : "ابدأ المسار: ") + nextC.title + "</a>" : '<span class="badge st-done" style="font-size:.95rem;padding:.4rem 1rem">✓ أكملت هذا المسار</span>') + "</div>" +
+    "</article>";
+  }).join("");
+  R.reveal();
+})();
+</script>
+</body>
+</html>

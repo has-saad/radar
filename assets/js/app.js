@@ -1,19 +1,13 @@
-/* رادار — سلوك مشترك لكل الصفحات
-   - تخزين آمن للتقدّم (يعمل حتى لو كان التخزين معطّلًا أو في التصفح الخاص)
-   - قائمة التنقل على الشاشات الصغيرة
-   - شريط التقدّم وعلامات الإنجاز
-   - احترام إعداد «تقليل الحركة»
-   لا يجمع الموقع أي بيانات شخصية، ولا يرسل شيئًا إلى أي خدمة خارجية. */
+/* منصة رادار — سلوك مشترك لكل الصفحات
+   - تخزين آمن للتقدّم على الجهاز فقط (يعمل حتى لو كان التخزين معطّلًا أو في التصفح الخاص)
+   - حساب حالة الوحدات ونسب إنجاز الدورات والمسارات
+   - قائمة التنقل على الشاشات الصغيرة، واحترام إعداد «تقليل الحركة»
+   لا تجمع المنصة أي بيانات شخصية، ولا ترسل شيئًا إلى أي خدمة خارجية. */
 (function () {
   "use strict";
 
-  var KEY = "radar-progress-v2";
-  var STATIONS = [
-    { id: "topic1",   label: "معايير RADAR" },
-    { id: "topic2",   label: "المعلومات المضللة" },
-    { id: "activity", label: "النشاط التطبيقي" },
-    { id: "quiz",     label: "التقويم" }
-  ];
+  var KEY = "radar-platform-v3";
+  var D = window.RADAR_DATA || { COURSES: [], PATHS: [], PASS_RATIO: 2 / 3 };
 
   /* ---------- التخزين الآمن ---------- */
   var memory = {};
@@ -21,14 +15,10 @@
   var store = null;
   try {
     store = window.localStorage;
-    var probe = "__radar_probe__";
-    store.setItem(probe, "1");
-    store.removeItem(probe);
+    store.setItem("__radar_probe__", "1");
+    store.removeItem("__radar_probe__");
     persistent = true;
-  } catch (e) {
-    store = null;
-    persistent = false;
-  }
+  } catch (e) { store = null; persistent = false; }
 
   function read() {
     if (!persistent) return memory;
@@ -36,9 +26,7 @@
       var raw = store.getItem(KEY);
       var parsed = raw ? JSON.parse(raw) : {};
       return parsed && typeof parsed === "object" ? parsed : {};
-    } catch (e) {
-      return memory;
-    }
+    } catch (e) { return memory; }
   }
   function write(state) {
     memory = state;
@@ -47,31 +35,100 @@
     catch (e) { persistent = false; showStorageNote(); }
   }
 
-  function toArabicDigits(n) {
-    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
-  }
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  var reduceMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  /* ---------- نموذج التقدّم ---------- */
+  function unitKey(c, u) { return "u:" + c + ":" + u; }
+  function getUnit(c, u) { return read()[unitKey(c, u)] || {}; }
+  function setUnit(c, u, patch) {
+    var s = read(), k = unitKey(c, u), cur = s[k] || {};
+    Object.keys(patch).forEach(function (p) { cur[p] = patch[p]; });
+    s[k] = cur; write(s); renderProgress();
+  }
+  /* معيار الإكمال:
+     - الاختبار العادي: الإجابة الصحيحة عن ثلثي الأسئلة على الأقل.
+     - الاختبار المرتبط بأهداف (الختامي): تحقق معيار الإتقان (٨٠٪) في كل هدف على حدة. */
+  var MASTERY = D.MASTERY_RATIO || 0.8;
+  function need(total, ratio) { return Math.ceil(total * ratio - 1e-9); }
+  function hasObjectives(unit) { return !!(unit.quiz && unit.quiz.some(function (q) { return q.o; })); }
+  function objectiveBreakdown(unit) {
+    var per = {};
+    unit.quiz.forEach(function (q) { if (q.o) { per[q.o] = per[q.o] || { total: 0 }; per[q.o].total++; } });
+    Object.keys(per).forEach(function (k) { per[k].need = need(per[k].total, MASTERY); });
+    return per;
+  }
+  function evaluate(unit, answers) {
+    var total = unit.quiz.length, score = 0, per = hasObjectives(unit) ? objectiveBreakdown(unit) : null;
+    if (per) Object.keys(per).forEach(function (k) { per[k].right = 0; });
+    unit.quiz.forEach(function (q, i) {
+      var ok = answers[i] === q.c;
+      if (ok) score++;
+      if (per && q.o && ok) per[q.o].right++;
+    });
+    var passed;
+    if (per) {
+      passed = true;
+      Object.keys(per).forEach(function (k) { per[k].mastered = per[k].right >= per[k].need; if (!per[k].mastered) passed = false; });
+    } else {
+      passed = score >= need(total, D.PASS_RATIO);
+    }
+    return { score: score, total: total, per: per, passed: passed, needed: per ? null : need(total, D.PASS_RATIO) };
+  }
+  function unitStatus(courseId, unit) {
+    var st = getUnit(courseId, unit.id);
+    if (st.passed === true) return "done";
+    // توافق مع تقدّم محفوظ قبل إضافة حقل passed (الاختبارات العادية فقط)
+    if (st.passed === undefined && st.best !== undefined && unit.quiz && !hasObjectives(unit) &&
+        st.best >= need(unit.quiz.length, D.PASS_RATIO)) return "done";
+    if (st.read || st.last !== undefined || st.activity) return "progress";
+    return "todo";
+  }
+  function courseProgress(course) {
+    var done = 0, started = false;
+    course.units.forEach(function (u) {
+      var s = unitStatus(course.id, u);
+      if (s === "done") done++;
+      if (s !== "todo") started = true;
+    });
+    var total = course.units.length;
+    return { done: done, total: total, pct: total ? Math.round((done / total) * 100) : 0, started: started, complete: done === total };
+  }
+  function pathProgress(path) {
+    var done = 0, total = 0;
+    path.courses.forEach(function (cid) {
+      var c = D.course(cid); if (!c) return;
+      var p = courseProgress(c); done += p.done; total += p.total;
+    });
+    return { done: done, total: total, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+  function overall() {
+    var done = 0, total = 0;
+    D.COURSES.forEach(function (c) { var p = courseProgress(c); done += p.done; total += p.total; });
+    return { done: done, total: total, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+  function statusLabel(s) { return s === "done" ? "مكتملة" : s === "progress" ? "قيد التقدّم" : "لم تبدأ"; }
+
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   window.Radar = {
-    ar: toArabicDigits,
-    get: function (key) { return read()[key]; },
-    state: read,
-    set: function (key, value) {
-      var s = read();
-      s[key] = value === undefined ? true : value;
-      write(s);
-      renderProgress();
-    },
-    remove: function (key) {
-      var s = read(); delete s[key]; write(s); renderProgress();
-    },
-    complete: function (station) { window.Radar.set("done-" + station, true); },
-    isDone: function (station) { return !!read()["done-" + station]; },
+    ar: ar, esc: esc,
+    data: D,
+    get: function (k) { return read()[k]; },
+    set: function (k, v) { var s = read(); s[k] = v; write(s); renderProgress(); },
+    getUnit: getUnit, setUnit: setUnit, unitStatus: unitStatus, statusLabel: statusLabel,
+    evaluate: evaluate, hasObjectives: hasObjectives, objectiveBreakdown: objectiveBreakdown, need: need, MASTERY: MASTERY,
+    courseProgress: courseProgress, pathProgress: pathProgress, overall: overall,
     reset: function () { write({}); },
     persistent: function () { return persistent; },
-    reducedMotion: function () { return !!(reduceMotionQuery && reduceMotionQuery.matches); },
-    stations: STATIONS
+    reducedMotion: function () { return !!(reduceQuery && reduceQuery.matches); },
+    param: function (name) {
+      var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search);
+      return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : null;
+    },
+    progressBar: function (pct, label) {
+      return '<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(label) + '"><span style="width:' + pct + '%"></span></div>';
+    }
   };
 
   /* ---------- قائمة التنقل ---------- */
@@ -97,61 +154,28 @@
     window.addEventListener("resize", function () { if (window.innerWidth > 920) setMenu(false); });
   }
 
-  /* ---------- التقدّم ---------- */
+  /* ---------- شريط التقدّم العام ---------- */
   function showStorageNote() {
     var note = document.getElementById("storage-note");
-    if (note) {
-      note.hidden = false;
-      note.textContent = "تنبيه: متصفحك لا يسمح بالحفظ، فسيضيع تقدّمك عند إغلاق الصفحة.";
-    }
+    if (note) { note.hidden = false; note.textContent = "تنبيه: متصفحك لا يسمح بالحفظ، فسيضيع تقدّمك عند إغلاق الصفحة."; }
   }
-
   function renderProgress() {
-    var s = read(), done = 0;
-    STATIONS.forEach(function (st) {
-      var ok = !!s["done-" + st.id];
-      if (ok) done++;
-      document.querySelectorAll('[data-station="' + st.id + '"]').forEach(function (el) {
-        el.classList.toggle("done", ok);
-        var sr = el.querySelector(".sr-status");
-        if (sr) sr.textContent = ok ? " (مكتمل)" : "";
-      });
-    });
-    var pct = Math.round((done / STATIONS.length) * 100);
-    var bar = document.querySelector(".progress-bar");
+    var o = overall();
+    var bar = document.querySelector(".progress-strip .progress-bar");
     if (bar) {
-      bar.querySelector("span").style.width = pct + "%";
-      bar.setAttribute("aria-valuenow", String(pct));
-      bar.setAttribute("aria-valuetext", "أنجزت " + toArabicDigits(done) + " من " + toArabicDigits(STATIONS.length) + " محطات");
+      bar.querySelector("span").style.width = o.pct + "%";
+      bar.setAttribute("aria-valuenow", String(o.pct));
+      bar.setAttribute("aria-valuetext", "أنجزت " + ar(o.done) + " من " + ar(o.total) + " وحدات");
     }
     var label = document.getElementById("progress-text");
-    if (label) label.textContent = "أنجزت " + toArabicDigits(done) + " من " + toArabicDigits(STATIONS.length) + " محطات";
+    if (label) label.textContent = "تقدّمك في المنصة: " + ar(o.done) + " من " + ar(o.total) + " وحدات (" + ar(o.pct) + "٪)";
   }
-
-  /* ---------- زر «أنهيت هذا الدرس» ---------- */
-  document.querySelectorAll("[data-complete]").forEach(function (btn) {
-    var station = btn.getAttribute("data-complete");
-    var msg = document.getElementById(btn.getAttribute("aria-describedby") || "");
-    function paint() {
-      var ok = window.Radar.isDone(station);
-      btn.classList.toggle("is-done", ok);
-      btn.setAttribute("aria-pressed", ok ? "true" : "false");
-      btn.textContent = ok ? "✓ سُجّل إنهاؤك لهذا الدرس" : "أنهيت هذا الدرس";
-      if (msg) msg.hidden = !ok;
-    }
-    btn.addEventListener("click", function () {
-      if (window.Radar.isDone(station)) window.Radar.remove("done-" + station);
-      else window.Radar.complete(station);
-      paint();
-    });
-    paint();
-  });
 
   /* ---------- إعادة الضبط ---------- */
   var resetBtn = document.getElementById("reset-progress");
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
-      if (window.confirm("هل تريد مسح تقدّمك والبدء من جديد؟")) { window.Radar.reset(); window.location.reload(); }
+      if (window.confirm("هل تريد مسح كل تقدّمك في الدورات والبدء من جديد؟ لا يمكن التراجع عن ذلك.")) { window.Radar.reset(); window.location.reload(); }
     });
   }
 
@@ -160,33 +184,26 @@
     var reduce = window.Radar.reducedMotion();
     document.querySelectorAll("svg[data-animated]").forEach(function (svg) {
       if (typeof svg.pauseAnimations !== "function") return;
-      if (reduce) { svg.pauseAnimations(); svg.setCurrentTime(1.2); }
-      else svg.unpauseAnimations();
+      if (reduce) { svg.pauseAnimations(); svg.setCurrentTime(1.2); } else svg.unpauseAnimations();
     });
   }
-  if (reduceMotionQuery) {
-    if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener("change", applyMotionPreference);
-    else if (reduceMotionQuery.addListener) reduceMotionQuery.addListener(applyMotionPreference);
+  if (reduceQuery) {
+    if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", applyMotionPreference);
+    else if (reduceQuery.addListener) reduceQuery.addListener(applyMotionPreference);
   }
-
-  function reveal() {
-    var els = document.querySelectorAll(".reveal");
-    if (window.Radar.reducedMotion() || !("IntersectionObserver" in window)) {
-      els.forEach(function (e) { e.classList.add("in"); });
-      return;
-    }
+  window.Radar.reveal = function (root) {
+    var els = (root || document).querySelectorAll(".reveal:not(.in)");
+    if (window.Radar.reducedMotion() || !("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.06, rootMargin: "0px 0px -30px 0px" });
     els.forEach(function (e) { io.observe(e); });
-    // ضمان: لا يبقى أي محتوى مخفيًا لأكثر من ثانيتين
-    setTimeout(function () { els.forEach(function (e) { e.classList.add("in"); }); }, 2000);
-  }
+    setTimeout(function () { els.forEach(function (e) { e.classList.add("in"); }); }, 1800);
+  };
 
   if (!persistent) showStorageNote();
   renderProgress();
   applyMotionPreference();
-  reveal();
+  document.addEventListener("DOMContentLoaded", function () { window.Radar.reveal(); });
+  if (document.readyState !== "loading") window.Radar.reveal();
 })();

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الدورة — منصة رادار</title>
+  <meta name="description" content="صفحة تعريف الدورة: الوصف، والفئة المستهدفة، والمتطلبات، والأهداف، والوحدات، وطريقة الإكمال.">
+  <meta name="theme-color" content="#1F3A5F">
+  <script>document.documentElement.className = "js";</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<!-- header:start courses -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="#1F3A5F"/><circle cx="20" cy="20" r="12" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><circle cx="20" cy="20" r="6" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#2A7F86" opacity=".85"/><circle cx="27" cy="12" r="2.2" fill="#F2C14E"/></svg><span>رادار<small>منصة دورات تقييم المعلومات</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> القائمة</button>
+    <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيس">
+      <ul>
+        <li><a href="index.html">الرئيسة</a></li>
+        <li><a href="courses.html" aria-current="page">الدورات</a></li>
+        <li><a href="paths.html">المسارات</a></li>
+        <li><a href="review.html">المراجعة والمراجع</a></li>
+        <li><a href="faq.html">الأسئلة والملاحظات</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="progress-strip">
+  <div class="wrap">
+    <span id="progress-text">تقدّمك في المنصة</span>
+    <div class="progress-bar" role="progressbar" aria-label="تقدّمك في المنصة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <span class="storage-note" id="storage-note" hidden></span>
+  </div>
+</div>
+<!-- header:end -->
+<main id="main" tabindex="-1">
+  <div class="wrap" id="course-root">
+    <noscript><p>صفحة الدورة تحتاج إلى تفعيل JavaScript. <a href="review.html">صفحة المراجعة</a> تعمل دونه.</p></noscript>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>منصة رادار</strong> — دورات تعليمية في تقييم مصداقية المعلومات بمعايير RADAR وكشف المعلومات المضللة. نموذج تعليمي جامعي لا يمنح شهادات.
+      <dl>
+        <dt>إعداد</dt><dd>هاشم سعد البشري<br>عدنان عبدالولي الغانمي</dd>
+        <dt>المقرر</dt><dd>الإنترنت والتعليم</dd>
+      </dl>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#team">فريق المشروع</a>
+      <a href="review.html#refs">المراجع</a>
+      <a href="faq.html">الأسئلة والملاحظات</a>
+      <button type="button" class="link-btn" id="reset-progress">إعادة ضبط التقدّم</button>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var R = window.Radar, D = R.data, ar = R.ar;
+  var root = document.getElementById("course-root");
+  var c = D.course(R.param("id"));
+
+  if (!c) {
+    document.title = "الدورة غير موجودة — منصة رادار";
+    root.innerHTML = '<div class="empty-state" style="margin-top:2rem"><h1 style="font-size:1.4rem">لم نجد هذه الدورة</h1><p>ربما الرابط غير صحيح.</p><a class="btn" href="courses.html">تصفّح كل الدورات</a></div>';
+    return;
+  }
+  document.title = c.title + " — منصة رادار";
+  var cat = D.CATEGORIES[c.category], lvl = D.LEVELS[c.level];
+  var p = R.courseProgress(c);
+
+  // الوحدة التالية: أول وحدة غير مكتملة
+  var next = null;
+  for (var i = 0; i < c.units.length; i++) { if (R.unitStatus(c.id, c.units[i]) !== "done") { next = c.units[i]; break; } }
+  var cta = p.complete ? { t: "راجع الدورة من البداية", u: c.units[0] } : next ? { t: p.started ? "تابع: " + next.title : "ابدأ الدورة", u: next } : { t: "ابدأ الدورة", u: c.units[0] };
+
+  var paths = D.PATHS.filter(function (pa) { return pa.courses.indexOf(c.id) !== -1; });
+  var qCount = c.units.reduce(function (n, u) { return n + (u.quiz ? u.quiz.length : 0); }, 0);
+
+  root.innerHTML =
+    '<nav class="breadcrumbs" aria-label="مسار التنقل"><ol><li><a href="index.html">الرئيسة</a></li><li><a href="courses.html">الدورات</a></li><li aria-current="page">' + c.title + "</li></ol></nav>" +
+
+    '<section class="course-hero" aria-labelledby="course-title">' +
+      "<div>" +
+        '<div class="meta" style="margin-bottom:.7rem"><span class="badge">' + cat.label + '</span><span class="badge">المستوى: ' + lvl.label + '</span><span class="badge">' + ar(c.minutes) + " دقيقة تقريبًا</span><span class=\"badge\">" + ar(c.units.length) + " وحدات</span></div>" +
+        '<h1 id="course-title">' + c.title + "</h1>" +
+        "<p>" + c.description + "</p>" +
+      "</div>" +
+      '<div class="progress-box">' +
+        '<span style="font-size:.9rem;color:#DCE4EE">نسبة إنجازك</span><b>' + ar(p.pct) + "٪</b>" +
+        R.progressBar(p.pct, "نسبة إنجاز الدورة").replace('class="pbar"', 'class="pbar on-dark"') +
+        '<span style="font-size:.88rem;color:#DCE4EE;display:block;margin-top:.4rem">أنجزت ' + ar(p.done) + " من " + ar(p.total) + " وحدات</span>" +
+        '<a class="btn" href="lesson.html?course=' + c.id + "&unit=" + cta.u.id + '">' + cta.t + "</a>" +
+      "</div>" +
+    "</section>" +
+
+    '<section style="margin-top:2rem" aria-label="معلومات الدورة"><div class="info-grid">' +
+      '<div class="card"><h2>الفئة المستهدفة</h2><p>' + c.audience + "</p></div>" +
+      '<div class="card"><h2>المتطلبات السابقة</h2><p>' + c.prereq + "</p></div>" +
+      '<div class="card"><h2>المدة والمحتوى</h2><p>نحو ' + ar(c.minutes) + " دقيقة، في " + ar(c.units.length) + " وحدات تضم " + ar(qCount) + " سؤالًا تقويميًا مع أنشطة تفاعلية.</p></div>" +
+      '<div class="card"><h2>طريقة إكمال الدورة</h2><p>تُكمل الوحدة بالإجابة الصحيحة عن ثلثي أسئلة اختبارها على الأقل، والاختبار الختامي بتحقيق معيار الإتقان (٨٠٪) في كل هدف على حدة. تكتمل الدورة بإكمال وحداتها كلها، ويمكنك إعادة أي اختبار بلا حدود.</p></div>' +
+    "</div></section>" +
+
+    '<section class="reveal" aria-labelledby="obj-title"><div class="section-head"><h2 id="obj-title">ماذا ستتعلم؟</h2></div>' +
+      '<div class="card"><ul class="check-list">' + c.objectives.map(function (o) { return "<li>" + o + "</li>"; }).join("") + "</ul>" +
+      '<p style="margin:1rem 0 0;color:var(--muted);font-size:.93rem">تخدم هذه الدورة: ' + c.platformObjectives.map(function (k) { return '<span class="objective-tag">' + D.OBJECTIVES[k].tag + "</span>" + D.OBJECTIVES[k].name; }).join("، ") + ".</p></div>" +
+    "</section>" +
+
+    '<section class="reveal" aria-labelledby="units-title"><div class="section-head"><h2 id="units-title">وحدات الدورة</h2><p>تظهر حالة كل وحدة: مكتملة، أو قيد التقدّم، أو لم تبدأ.</p></div>' +
+      '<ol class="unit-list">' + c.units.map(function (u, idx) {
+        var s = R.unitStatus(c.id, u), st = R.getUnit(c.id, u.id);
+        var score = st.best !== undefined ? " · أفضل نتيجة: " + ar(st.best) + " من " + ar(u.quiz.length) : "";
+        return '<li class="' + s + '"><span class="num" aria-hidden="true">' + (s === "done" ? "✓" : ar(idx + 1)) + "</span>" +
+          '<div><a href="lesson.html?course=' + c.id + "&unit=" + u.id + '">الوحدة ' + ar(idx + 1) + ": " + u.title + "</a><small>" + u.intro + " · " + ar(u.minutes) + " دقيقة" + score + "</small></div>" +
+          '<span class="badge ' + (s === "done" ? "st-done" : s === "progress" ? "st-progress" : "") + '">' + R.statusLabel(s) + "</span></li>";
+      }).join("") + "</ol>" +
+    "</section>" +
+
+    (paths.length ? '<section class="reveal" aria-labelledby="in-paths"><div class="section-head"><h2 id="in-paths">ضمن المسارات</h2></div><div class="grid grid-2">' +
+      paths.map(function (pa) { return '<div class="card"><h3 style="margin-bottom:.3rem"><a href="paths.html#' + pa.id + '">' + pa.title + '</a></h3><p style="margin:0;color:var(--muted)">' + pa.levels + "</p></div>"; }).join("") + "</div></section>" : "") +
+
+    '<div class="notice" style="margin-top:2rem"><span aria-hidden="true">ⓘ</span><p style="margin:0">هذه الدورة جزء من نموذج تعليمي جامعي، ولا تُمنح عند إكمالها أي شهادة أو اعتماد رسمي.</p></div>';
+
+  R.reveal(root);
+})();
+</script>
+</body>
+</html>
