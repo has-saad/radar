@@ -1,24 +1,69 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>التقويم — رادار</title>
+  <meta name="description" content="تقويم من تسعة أسئلة مرتبطة بأهداف الموقع، مع تغذية راجعة فورية تشرح سبب صحة الإجابة أو خطئها.">
+  <meta name="theme-color" content="#1F3A5F">
+  <script>document.documentElement.className = "js";</script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-page="quiz">
-<main id="main">
-  <div class="wrap" style="max-width:820px">
+<body>
+<!-- header:start quiz -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="#1F3A5F"/><circle cx="20" cy="20" r="12" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><circle cx="20" cy="20" r="6" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#2A7F86" opacity=".85"/><circle cx="27" cy="12" r="2.2" fill="#F2C14E"/></svg><span>رادار<small>دليلك لتقويم مصادر المعلومات</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> القائمة</button>
+    <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيس">
+      <ol>
+        <li><a href="index.html">الرئيسة</a></li>
+        <li><a href="topic1.html" data-station="topic1"><span class="tick" aria-hidden="true">✓</span>معايير RADAR<span class="sr-only sr-status"></span></a></li>
+        <li><a href="topic2.html" data-station="topic2"><span class="tick" aria-hidden="true">✓</span>المعلومات المضللة<span class="sr-only sr-status"></span></a></li>
+        <li><a href="activity.html" data-station="activity"><span class="tick" aria-hidden="true">✓</span>النشاط التطبيقي<span class="sr-only sr-status"></span></a></li>
+        <li><a href="quiz.html" data-station="quiz" aria-current="page"><span class="tick" aria-hidden="true">✓</span>التقويم<span class="sr-only sr-status"></span></a></li>
+        <li><a href="review.html">المراجعة</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+<div class="progress-strip">
+  <div class="wrap">
+    <span id="progress-text">تقدّمك في المسار</span>
+    <div class="progress-bar" role="progressbar" aria-label="تقدّمك في المسار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <span class="storage-note" id="storage-note" hidden></span>
+  </div>
+</div>
+<!-- header:end -->
+<main id="main" tabindex="-1">
+  <div class="wrap" style="max-width:840px">
 
-    <section class="reveal">
-      <span class="eyebrow">التقويم · مرتبط بالأهداف هـ١ هـ٢ هـ٣</span>
-      <h1>اختبر نفسك</h1>
-      <p class="lead">تسعة أسئلة، كل سؤال مرتبط بهدف من أهداف الموقع. تظهر التغذية الراجعة فور اختيار الإجابة، وفي النهاية ترى مدى تحقق كل هدف. معيار الإتقان: ٨٠٪ لكل هدف.</p>
+    <section aria-labelledby="page-title">
+      <span class="eyebrow">التقويم</span>
+      <h1 id="page-title">اختبر نفسك</h1>
+      <p class="lead">تسعة أسئلة، كل سؤال مرتبط بهدف من أهداف الموقع. بعد اختيار الإجابة تظهر فورًا تغذية راجعة تشرح لماذا هي صحيحة أو خاطئة، وفي النهاية ترى مدى تحقق كل هدف.</p>
+      <aside class="page-goal" aria-labelledby="goal-title">
+        <span class="icon" aria-hidden="true">◎</span>
+        <div>
+          <h2 id="goal-title">هدف هذه الصفحة <span class="objective-tag">الهدف ١</span><span class="objective-tag">الهدف ٢</span><span class="objective-tag">الهدف ٣</span></h2>
+          <p>أن تقيس مدى تحقق الأهداف الثلاثة. معيار الإتقان: ٨٠٪ لكل هدف. يمكنك إعادة المحاولة بلا حدود.</p>
+        </div>
+      </aside>
+      <p id="prev-attempt" class="callout" hidden></p>
+      <noscript><div class="callout warn">التقويم تفاعلي ويحتاج إلى تفعيل JavaScript في المتصفح.</div></noscript>
     </section>
 
-    <section id="quiz" aria-live="polite"></section>
+    <section aria-label="أسئلة التقويم" style="margin-top:2rem">
+      <div class="quiz-status" id="quiz-status">
+        <span id="status-text" aria-live="polite">أجبت عن ٠ من ٩</span>
+        <span class="mini-bar" aria-hidden="true"><span id="status-bar"></span></span>
+        <span id="status-correct">الصحيحة: ٠</span>
+      </div>
+      <div id="quiz"></div>
+    </section>
 
-    <section id="result" hidden>
+    <section id="result" hidden aria-labelledby="result-title" tabindex="-1">
       <div class="card result-card">
         <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="50" fill="none" stroke="#E2DED5" stroke-width="12"/>
@@ -27,9 +72,10 @@
           <text id="ring-text" x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="#1F3A5F"></text>
         </svg>
         <h2 id="result-title"></h2>
+        <p id="result-sub" style="color:var(--muted)"></p>
         <div class="obj-result" id="obj-result"></div>
         <div class="btn-row" style="justify-content:center">
-          <button class="btn ghost" id="retry" type="button">أعد المحاولة</button>
+          <button class="btn ghost" id="retry" type="button">أعد المحاولة من البداية</button>
           <a class="btn" href="review.html">انتقل إلى المراجعة ←</a>
         </div>
       </div>
@@ -42,46 +88,92 @@
 
   </div>
 </main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>رادار</strong> — موقع تعليمي لتعليم معايير RADAR وكيفية استخدامها لتقييم مصداقية المعلومات وكشف المعلومات المضللة.
+      <dl>
+        <dt>إعداد</dt><dd>هاشم سعد البشري<br>عدنان عبدالولي الغانمي</dd>
+        <dt>المقرر</dt><dd>الإنترنت والتعليم</dd>
+      </dl>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#about">عن المشروع</a>
+      <a href="review.html#refs">المراجع</a>
+      <button type="button" class="link-btn" id="reset-progress">إعادة ضبط التقدّم</button>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
 <script src="assets/js/app.js"></script>
 <script>
 (function () {
+  "use strict";
   var OBJ = {
-    1: { name: "هـ١: تطبيق معايير RADAR", link: "topic1.html" },
-    2: { name: "هـ٢: التمييز بين أنواع اضطراب المعلومات", link: "topic2.html" },
-    3: { name: "هـ٣: خطوات القراءة الجانبية", link: "topic2.html" }
+    1: { tag: "الهدف ١", name: "تطبيق معايير RADAR", link: "topic1.html" },
+    2: { tag: "الهدف ٢", name: "التمييز بين أنواع اضطراب المعلومات", link: "topic2.html#types-title" },
+    3: { tag: "الهدف ٣", name: "خطوات القراءة الجانبية", link: "topic2.html#lateral-title" }
   };
+  /* c = رقم الإجابة الصحيحة، fb = سبب صحتها، w = سبب خطأ كل بديل */
   var Q = [
-    { o: 1, q: "وجدت مقالًا ممتازًا التصميم، لكن لا اسم لكاتبه ولا معلومات عن الجهة الناشرة. أيّ معيار من RADAR يكشف هذه المشكلة؟",
+    { o: 1, q: "وجدت مقالًا ممتاز التصميم، لكن لا اسم لكاتبه ولا معلومات عن الجهة الناشرة. أيّ معيار من RADAR يكشف هذه المشكلة؟",
       a: ["الصلة (Relevance)", "السلطة (Authority)", "التاريخ (Date)", "المظهر (Appearance)"], c: 1,
-      fb: "معيار السلطة يسأل: من كتب هذا؟ وهل هو مؤهل؟ غياب الكاتب والجهة ضعف في السلطة، والتصميم الجميل لا يعوّضه." },
+      fb: "معيار السلطة يسأل: من كتب هذا؟ وهل هو مؤهل؟ غياب الكاتب والجهة ضعف في السلطة، والتصميم الجميل لا يعوّضه.",
+      w: { 0: "الصلة تسأل هل يجيب المصدر عن سؤالك، لا عمّن كتبه.", 2: "التاريخ يتعلق بزمن النشر، لا بهوية الكاتب.", 3: "المظهر هنا ممتاز أصلًا؛ المشكلة في هوية الكاتب والناشر." } },
     { o: 1, q: "تكتب تقريرًا عن أحدث علاجات السكري. أيّ المصادر الآتية يحتاج إلى أشد الحذر بسبب معيار التاريخ؟",
-      a: ["مقال طبي من مستشفى جامعي نُشر هذا العام", "مراجعة علمية محكّمة نُشرت قبل عامين", "كتاب طبي نُشر قبل ١٥ عامًا", "صفحة وزارة الصحة المحدَّثة الشهر الماضي"], c: 2,
-      fb: "في الطب تتغير العلاجات بسرعة، فالكتاب المنشور قبل ١٥ عامًا قد لا يعكس العلاجات الحالية مهما كان موثوقًا." },
+      a: ["مقال طبي من مستشفى جامعي نُشر هذا العام", "مراجعة علمية محكّمة نُشرت قبل عامين", "كتاب طبي نُشر قبل ١٥ عامًا", "صفحة جهة صحية رسمية حُدّثت الشهر الماضي"], c: 2,
+      fb: "في الطب تتغير العلاجات بسرعة، فالكتاب المنشور قبل ١٥ عامًا قد لا يعكس العلاجات الحالية مهما كان موثوقًا.",
+      w: { 0: "نُشر هذا العام، فهو حديث.", 1: "عامان مدة قصيرة نسبيًا، والمراجعة محكّمة.", 3: "حُدّثت الشهر الماضي، فهي من أحدث الخيارات." } },
     { o: 1, q: "مقال عن فوائد نوع من القهوة منشور على موقع الشركة التي تبيعها، ويستشهد بدراسة موّلتها الشركة نفسها. ما المعيار الأضعف هنا؟",
       a: ["الغرض (Reason)", "الصلة (Relevance)", "التاريخ (Date)", "لا يوجد ضعف ما دام يستشهد بدراسة"], c: 0,
-      fb: "للناشر مصلحة مباشرة في أن تصدّق المقال، فالغرض تسويقي. الاستشهاد بدراسة لا يكفي إذا موّلها البائع نفسه." },
+      fb: "للناشر مصلحة مباشرة في أن تصدّق المقال، فالغرض تسويقي.",
+      w: { 1: "لا نعرف سؤالك، والمشكلة الواضحة هنا في مصلحة الناشر لا في الموضوع.", 2: "لا شيء في الموقف يشير إلى مشكلة في التاريخ.", 3: "الاستشهاد بدراسة لا يكفي إذا موّلها البائع نفسه؛ هذا يضعف معيار الغرض." } },
     { o: 1, q: "مصدر من جهة رسمية، حديث، يجيب عن سؤالك، لكنه قصير ولا يذكر مراجعه. ما الحكم الأنسب؟",
       a: ["اتركه فورًا", "استخدمه بحذر وتحقّق من المعلومة في مصدر ثانٍ", "استخدمه دون أي تحقق", "استخدمه لأن الجهة رسمية فقط"], c: 1,
-      fb: "معظم المعايير قوية، والضعف في المظهر/التوثيق فقط. الحل المتوازن: استخدمه بحذر مع تأكيد المعلومة من مصدر آخر." },
+      fb: "معظم المعايير قوية، والضعف في التوثيق فقط. الحل المتوازن: استخدمه بحذر مع تأكيد المعلومة من مصدر آخر.",
+      w: { 0: "تركه مبالغة؛ أغلب المعايير قوية والضعف قابل للتعويض.", 2: "غياب المراجع ضعف حقيقي يستدعي التحقق.", 3: "كون الجهة رسمية لا يعفيك من التحقق عند غياب التوثيق." } },
     { o: 2, q: "صديقك أرسل لك معلومة صحية خاطئة وهو مقتنع بأنها مفيدة لك. هذا مثال على:",
       a: ["معلومات مضللة (Disinformation)", "معلومات ضارة (Malinformation)", "معلومات خاطئة (Misinformation)", "معلومات موثوقة"], c: 2,
-      fb: "المعلومة خاطئة، لكن دون نية للإضرار، فهي معلومات خاطئة (Misinformation)." },
+      fb: "المعلومة خاطئة لكن دون نية للإضرار، فهي معلومات خاطئة (Misinformation).",
+      w: { 0: "المضللة تتطلب نية الخداع أو الضرر، وصديقك حسن النية.", 1: "الضارة تكون معلومة صحيحة تُستخدم للأذى، وهذه معلومة خاطئة.", 3: "المعلومة خاطئة، فلا يمكن وصفها بالموثوقة." } },
     { o: 2, q: "ما الذي يميّز «المعلومات الضارة» عن النوعين الآخرين؟",
       a: ["أنها دائمًا مزيفة", "أنها معلومات حقيقية تُستخدم لإلحاق الضرر", "أنها تُنشر دون قصد", "أنها تنتشر عبر الأخبار فقط"], c: 1,
-      fb: "المعلومات الضارة صحيحة في ذاتها، لكنها تُنشر أو تُخرج من سياقها بقصد الإيذاء." },
+      fb: "المعلومات الضارة صحيحة في ذاتها، لكنها تُنشر أو تُخرج من سياقها بقصد الإيذاء.",
+      w: { 0: "العكس: المعلومات الضارة حقيقية، والمزيفة هي المضللة.", 2: "النشر دون قصد يخص المعلومات الخاطئة.", 3: "التصنيف لا يعتمد على وسيلة النشر." } },
     { o: 2, q: "حساب على منصة تواصل يصمّم صورة مفبركة لخبر غير حقيقي ليجمع المتابعين بسرعة. ما النوع؟",
       a: ["معلومات مضللة (Disinformation)", "معلومات خاطئة (Misinformation)", "معلومات ضارة (Malinformation)", "رأي شخصي"], c: 0,
-      fb: "المحتوى مختلَق عمدًا لهدف (جمع المتابعين)، فهو خاطئ مع نية الخداع، أي معلومات مضللة." },
+      fb: "المحتوى مختلَق عمدًا لهدف (جمع المتابعين)، فهو خاطئ مع نية الخداع، أي معلومات مضللة.",
+      w: { 1: "الخاطئة تُنشر دون قصد، وهنا الفبركة متعمدة.", 2: "الضارة تكون معلومة حقيقية، والصورة هنا مفبركة.", 3: "الصورة المفبركة ادعاء واقعي زائف، لا تعبير عن رأي." } },
     { o: 3, q: "دخلت موقعًا لا تعرفه يقدّم معلومات عن التغير المناخي. حسب طريقة القراءة الجانبية، ما أول ما تفعله بعد التوقف؟",
       a: ["أقرأ صفحة «من نحن» في الموقع نفسه", "أقرأ المقال كاملًا بتمعّن", "أفتح علامة تبويب جديدة وأبحث عمّا يقوله الآخرون عن هذا الموقع", "أتحقق من خلوّه من الأخطاء الإملائية"], c: 2,
-      fb: "القراءة الجانبية تعني مغادرة الموقع والبحث عنه في مصادر مستقلة. صفحة «من نحن» يكتبها الموقع عن نفسه، فلا تكفي وحدها." },
-    { o: 3, q: "رتّب خطوات القراءة الجانبية. أيّ ترتيب صحيح؟",
+      fb: "القراءة الجانبية تعني مغادرة الموقع والبحث عنه في مصادر مستقلة.",
+      w: { 0: "صفحة «من نحن» يكتبها الموقع عن نفسه، وهذه قراءة عمودية لا جانبية.", 1: "القراءة المتمعّنة داخل الموقع هي ما تتجنبه القراءة الجانبية في البداية.", 3: "الإملاء جزء من «المظهر»، ولا يكشف من يقف وراء الموقع." } },
+    { o: 3, q: "أيّ ترتيب صحيح لخطوات القراءة الجانبية؟",
       a: ["ابحث عن الجهة ← توقّف ← عُد واحكم ← افتح تبويبًا", "توقّف ← افتح تبويبًا جديدًا ← ابحث عن الجهة واقرأ ما يقوله الآخرون ← عُد واحكم", "اقرأ المقال كاملًا ← توقّف ← احكم", "افتح تبويبًا ← احكم ← توقّف ← ابحث"], c: 1,
-      fb: "الترتيب: توقّف، ثم افتح تبويبًا جديدًا، ثم ابحث عن الجهة واقرأ ما تقوله المصادر المستقلة، ثم عُد واحكم." }
+      fb: "الترتيب: توقّف، ثم افتح تبويبًا جديدًا، ثم ابحث عن الجهة واقرأ ما تقوله المصادر المستقلة، ثم عُد واحكم.",
+      w: { 0: "يبدأ بالبحث قبل التوقف، ويؤخّر فتح التبويب إلى ما بعد الحكم.", 2: "قراءة المقال كاملًا أولًا هي القراءة العمودية.", 3: "الحكم يأتي في النهاية بعد البحث، لا قبله." } }
   ];
+  var KEYS = ["أ", "ب", "ج", "د"];
 
   var quiz = document.getElementById("quiz");
   var answers;
+
+  var prev = Radar.get("quiz-last");
+  if (prev) {
+    var p = document.getElementById("prev-attempt");
+    p.hidden = false;
+    p.innerHTML = "<strong>محاولتك السابقة:</strong> " + Radar.ar(prev.score) + " من " + Radar.ar(prev.of) +
+      (Radar.get("quiz-best") ? " · أفضل نتيجة: " + Radar.ar(Radar.get("quiz-best")) + " من " + Radar.ar(prev.of) : "") + ". يمكنك المحاولة مجددًا.";
+  }
+
+  function updateStatus() {
+    var n = Object.keys(answers).length, c = 0;
+    Object.keys(answers).forEach(function (k) { if (answers[k]) c++; });
+    document.getElementById("status-text").textContent = "أجبت عن " + Radar.ar(n) + " من " + Radar.ar(Q.length);
+    document.getElementById("status-correct").textContent = "الصحيحة: " + Radar.ar(c);
+    document.getElementById("status-bar").style.width = Math.round((n / Q.length) * 100) + "%";
+  }
 
   function start() {
     answers = {};
@@ -90,16 +182,20 @@
     Q.forEach(function (item, i) {
       var box = document.createElement("div");
       box.className = "quiz-q";
+      var hid = "q" + i + "-h";
       box.innerHTML = '<div class="num">السؤال ' + Radar.ar(i + 1) + " من " + Radar.ar(Q.length) +
-        ' · <span class="objective-tag">' + OBJ[item.o].name.split(":")[0] + "</span></div>" +
-        "<h3>" + item.q + "</h3>" +
-        '<div class="options">' + item.a.map(function (t, j) { return '<button type="button" data-j="' + j + '">' + t + "</button>"; }).join("") + "</div>" +
-        '<div class="feedback"></div>';
+        ' · <span class="objective-tag">' + OBJ[item.o].tag + '</span><span class="sr-only">' + OBJ[item.o].name + "</span></div>" +
+        '<h3 id="' + hid + '">' + item.q + "</h3>" +
+        '<div class="options" role="group" aria-labelledby="' + hid + '">' + item.a.map(function (t, j) {
+          return '<button type="button" data-j="' + j + '"><span class="key" aria-hidden="true">' + KEYS[j] + "</span><span>" + t + "</span></button>";
+        }).join("") + "</div>" +
+        '<div class="fb" tabindex="-1"></div>';
       box.querySelectorAll(".options button").forEach(function (b) {
         b.addEventListener("click", function () { answer(i, +b.dataset.j, box); });
       });
       quiz.appendChild(box);
     });
+    updateStatus();
   }
 
   function answer(i, j, box) {
@@ -108,13 +204,18 @@
     answers[i] = ok;
     box.querySelectorAll(".options button").forEach(function (b, k) {
       b.disabled = true;
-      if (k === item.c) b.classList.add("right");
-      else if (k === j) b.classList.add("wrong");
+      if (k === item.c) { b.classList.add("right"); b.insertAdjacentHTML("beforeend", '<span class="sr-only"> (الإجابة الصحيحة)</span>'); }
+      else if (k === j) { b.classList.add("wrong"); b.insertAdjacentHTML("beforeend", '<span class="sr-only"> (اختيارك)</span>'); }
     });
-    var fb = box.querySelector(".feedback");
-    fb.className = "feedback show " + (ok ? "ok" : "no");
-    fb.innerHTML = (ok ? "<strong>✓ إجابة صحيحة.</strong> " : "<strong>✗ ليست الإجابة الصحيحة.</strong> ") + item.fb;
-    if (Object.keys(answers).length === Q.length) setTimeout(finish, 600);
+    var fb = box.querySelector(".fb");
+    fb.className = "fb " + (ok ? "ok" : "no");
+    fb.innerHTML = ok
+      ? "<strong>✓ إجابة صحيحة.</strong> " + item.fb
+      : "<strong>✗ إجابتك (" + KEYS[j] + ") ليست الصحيحة.</strong> " + item.w[j] +
+        "<br><strong>الصحيحة (" + KEYS[item.c] + "):</strong> " + item.fb;
+    fb.focus({ preventScroll: true });
+    updateStatus();
+    if (Object.keys(answers).length === Q.length) setTimeout(finish, 500);
   }
 
   function finish() {
@@ -125,21 +226,35 @@
     res.hidden = false;
     document.getElementById("ring-text").textContent = Radar.ar(pct) + "٪";
     requestAnimationFrame(function () {
-      document.getElementById("ring").style.strokeDashoffset = 314.16 * (1 - pct / 100);
+      document.getElementById("ring").style.strokeDashoffset = String(314.16 * (1 - pct / 100));
     });
-    var allMastered = true;
+    var mastered = 0;
     document.getElementById("obj-result").innerHTML = Object.keys(per).map(function (k) {
-      var p = per[k], ratio = p[0] / p[1], ok = ratio >= 0.8;
-      if (!ok) allMastered = false;
-      return '<div class="row"><b>' + OBJ[k].name + "</b><span>" + Radar.ar(p[0]) + " من " + Radar.ar(p[1]) + " " +
+      var pr = per[k], ok = pr[0] / pr[1] >= 0.8;
+      if (ok) mastered++;
+      return '<div class="row"><b>' + OBJ[k].tag + ": " + OBJ[k].name + "</b><span>" + Radar.ar(pr[0]) + " من " + Radar.ar(pr[1]) + " " +
         (ok ? '<span class="pill ok">تحقّق ✓</span>' : '<span class="pill no">يحتاج مراجعة</span> <a href="' + OBJ[k].link + '">راجع الدرس</a>') + "</span></div>";
     }).join("");
-    document.getElementById("result-title").textContent = allMastered ? "أحسنت! حققت الأهداف الثلاثة." : "نتيجتك " + Radar.ar(total) + " من " + Radar.ar(Q.length) + ". راجع الأهداف المحددة ثم أعد المحاولة.";
-    Radar.mark("quizDone", { score: total, of: Q.length, at: new Date().toISOString() });
-    res.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("result-title").textContent = mastered === 3
+      ? "أحسنت! حققت الأهداف الثلاثة."
+      : "نتيجتك " + Radar.ar(total) + " من " + Radar.ar(Q.length);
+    document.getElementById("result-sub").textContent = mastered === 3
+      ? "نتيجتك " + Radar.ar(total) + " من " + Radar.ar(Q.length) + ". راجع الخلاصة في صفحة المراجعة لتثبيت ما تعلمته."
+      : "حققت " + Radar.ar(mastered) + " من ٣ أهداف. راجع الدرس المرتبط بكل هدف لم يتحقق، ثم أعد المحاولة.";
+    var best = Math.max(total, Radar.get("quiz-best") || 0);
+    Radar.set("quiz-best", best);
+    Radar.set("quiz-last", { score: total, of: Q.length, mastered: mastered });
+    Radar.complete("quiz");
+    res.focus();
+    res.scrollIntoView({ behavior: Radar.reducedMotion() ? "auto" : "smooth", block: "start" });
   }
 
-  document.getElementById("retry").addEventListener("click", function () { start(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.getElementById("retry").addEventListener("click", function () {
+    start();
+    window.scrollTo({ top: 0, behavior: Radar.reducedMotion() ? "auto" : "smooth" });
+    var first = quiz.querySelector(".options button");
+    if (first) first.focus({ preventScroll: true });
+  });
   start();
 })();
 </script>

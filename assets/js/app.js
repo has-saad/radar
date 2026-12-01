@@ -1,128 +1,192 @@
-/* رادار — سلوك مشترك: الترويسة، التنقل، تتبع التقدم */
+/* رادار — سلوك مشترك لكل الصفحات
+   - تخزين آمن للتقدّم (يعمل حتى لو كان التخزين معطّلًا أو في التصفح الخاص)
+   - قائمة التنقل على الشاشات الصغيرة
+   - شريط التقدّم وعلامات الإنجاز
+   - احترام إعداد «تقليل الحركة»
+   لا يجمع الموقع أي بيانات شخصية، ولا يرسل شيئًا إلى أي خدمة خارجية. */
 (function () {
   "use strict";
 
-  var PAGES = [
-    { id: "home",     href: "index.html",    label: "الرئيسة" },
-    { id: "topic1",   href: "topic1.html",   label: "١. معايير RADAR" },
-    { id: "topic2",   href: "topic2.html",   label: "٢. المعلومات المضللة" },
-    { id: "activity", href: "activity.html", label: "النشاط التطبيقي" },
-    { id: "quiz",     href: "quiz.html",     label: "التقويم" },
-    { id: "review",   href: "review.html",   label: "المراجعة" }
+  var KEY = "radar-progress-v2";
+  var STATIONS = [
+    { id: "topic1",   label: "معايير RADAR" },
+    { id: "topic2",   label: "المعلومات المضللة" },
+    { id: "activity", label: "النشاط التطبيقي" },
+    { id: "quiz",     label: "التقويم" }
   ];
-  var KEY = "radar-progress-v1";
 
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
-  }
-  function save(s) {
-    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* تصفح خاص: نتجاهل */ }
-  }
-
-  window.Radar = {
-    state: load,
-    mark: function (key, value) {
-      var s = load(); s[key] = value === undefined ? true : value; save(s); renderProgress();
-    },
-    reset: function () { save({}); location.reload(); }
-  };
-
-  var current = document.body.getAttribute("data-page");
-
-  function logo() {
-    return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1F3A5F"/>' +
-      '<circle cx="20" cy="20" r="12" fill="none" stroke="#7FC4C8" stroke-width="1.5"/>' +
-      '<circle cx="20" cy="20" r="6" fill="none" stroke="#7FC4C8" stroke-width="1.5"/>' +
-      '<path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#2A7F86" opacity=".85"/>' +
-      '<circle cx="27" cy="12" r="2.2" fill="#F2C14E"/></svg>';
+  /* ---------- التخزين الآمن ---------- */
+  var memory = {};
+  var persistent = false;
+  var store = null;
+  try {
+    store = window.localStorage;
+    var probe = "__radar_probe__";
+    store.setItem(probe, "1");
+    store.removeItem(probe);
+    persistent = true;
+  } catch (e) {
+    store = null;
+    persistent = false;
   }
 
-  function buildHeader() {
-    var header = document.createElement("header");
-    header.className = "site-header";
-    var items = PAGES.map(function (p) {
-      var cur = p.id === current ? ' aria-current="page"' : "";
-      return '<li><a href="' + p.href + '" data-id="' + p.id + '"' + cur + '>' +
-        '<span class="tick" aria-hidden="true">✓</span>' + p.label + "</a></li>";
-    }).join("");
-    header.innerHTML =
-      '<div class="wrap">' +
-        '<a class="brand" href="index.html">' + logo() +
-          '<span>رادار<small>دليلك لتقويم مصادر المعلومات</small></span></a>' +
-        '<button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">☰ القائمة</button>' +
-        '<nav class="main-nav" id="main-nav" aria-label="التنقل الرئيس"><ul>' + items + "</ul></nav>" +
-      "</div>";
-    document.body.insertBefore(header, document.body.firstChild);
-
-    var strip = document.createElement("div");
-    strip.className = "progress-strip";
-    strip.innerHTML = '<div class="wrap"><span id="progress-label">تقدّمك في المسار</span>' +
-      '<div class="progress-bar" role="progressbar" aria-label="نسبة إنجاز المسار" aria-valuemin="0" aria-valuemax="100"><span></span></div>' +
-      '<span id="progress-pct">٠٪</span></div>';
-    header.after(strip);
-
-    var skip = document.createElement("a");
-    skip.className = "skip"; skip.href = "#main"; skip.textContent = "تخطَّ إلى المحتوى";
-    document.body.insertBefore(skip, document.body.firstChild);
-
-    var toggle = header.querySelector(".nav-toggle");
-    var nav = header.querySelector(".main-nav");
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+  function read() {
+    if (!persistent) return memory;
+    try {
+      var raw = store.getItem(KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) {
+      return memory;
+    }
   }
-
-  function buildFooter() {
-    var f = document.createElement("footer");
-    f.className = "site-footer";
-    f.innerHTML = '<div class="wrap">' +
-      "<div><strong>رادار</strong> — موقع تعليمي لتنمية مهارة تقويم مصادر المعلومات الرقمية.<br>" +
-      "إعداد: [اسم الطالب الأول] و[اسم الطالب الثاني] — مقرر [اسم المقرر]، ١٤٤٨هـ / ٢٠٢٦م</div>" +
-      '<div><a href="review.html#refs">المراجع</a> · <a href="#" id="reset-progress">إعادة ضبط التقدّم</a></div>' +
-      "</div>";
-    document.body.appendChild(f);
-    f.querySelector("#reset-progress").addEventListener("click", function (e) {
-      e.preventDefault();
-      if (confirm("هل تريد مسح تقدّمك والبدء من جديد؟")) window.Radar.reset();
-    });
+  function write(state) {
+    memory = state;
+    if (!persistent) return;
+    try { store.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { persistent = false; showStorageNote(); }
   }
 
   function toArabicDigits(n) {
-    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
   }
-  window.Radar.ar = toArabicDigits;
+
+  var reduceMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  window.Radar = {
+    ar: toArabicDigits,
+    get: function (key) { return read()[key]; },
+    state: read,
+    set: function (key, value) {
+      var s = read();
+      s[key] = value === undefined ? true : value;
+      write(s);
+      renderProgress();
+    },
+    remove: function (key) {
+      var s = read(); delete s[key]; write(s); renderProgress();
+    },
+    complete: function (station) { window.Radar.set("done-" + station, true); },
+    isDone: function (station) { return !!read()["done-" + station]; },
+    reset: function () { write({}); },
+    persistent: function () { return persistent; },
+    reducedMotion: function () { return !!(reduceMotionQuery && reduceMotionQuery.matches); },
+    stations: STATIONS
+  };
+
+  /* ---------- قائمة التنقل ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("main-nav");
+  function setMenu(open) {
+    if (!toggle || !nav) return;
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = !nav.classList.contains("open");
+      setMenu(open);
+      if (open) { var first = nav.querySelector("a"); if (first) first.focus(); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (nav.classList.contains("open") && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+    });
+    window.addEventListener("resize", function () { if (window.innerWidth > 920) setMenu(false); });
+  }
+
+  /* ---------- التقدّم ---------- */
+  function showStorageNote() {
+    var note = document.getElementById("storage-note");
+    if (note) {
+      note.hidden = false;
+      note.textContent = "تنبيه: متصفحك لا يسمح بالحفظ، فسيضيع تقدّمك عند إغلاق الصفحة.";
+    }
+  }
 
   function renderProgress() {
-    var s = load();
-    var done = 0;
-    PAGES.forEach(function (p) {
-      var a = document.querySelector('.main-nav a[data-id="' + p.id + '"]');
-      var ok = p.id === "quiz" ? !!s.quizDone : p.id === "activity" ? !!s.activityDone : !!s["visit-" + p.id];
+    var s = read(), done = 0;
+    STATIONS.forEach(function (st) {
+      var ok = !!s["done-" + st.id];
       if (ok) done++;
-      if (a) a.classList.toggle("visited", ok);
+      document.querySelectorAll('[data-station="' + st.id + '"]').forEach(function (el) {
+        el.classList.toggle("done", ok);
+        var sr = el.querySelector(".sr-status");
+        if (sr) sr.textContent = ok ? " (مكتمل)" : "";
+      });
     });
-    var pct = Math.round((done / PAGES.length) * 100);
-    var bar = document.querySelector(".progress-bar span");
+    var pct = Math.round((done / STATIONS.length) * 100);
+    var bar = document.querySelector(".progress-bar");
     if (bar) {
-      bar.style.width = pct + "%";
-      bar.parentNode.setAttribute("aria-valuenow", pct);
-      document.getElementById("progress-pct").textContent = toArabicDigits(pct) + "٪";
+      bar.querySelector("span").style.width = pct + "%";
+      bar.setAttribute("aria-valuenow", String(pct));
+      bar.setAttribute("aria-valuetext", "أنجزت " + toArabicDigits(done) + " من " + toArabicDigits(STATIONS.length) + " محطات");
     }
+    var label = document.getElementById("progress-text");
+    if (label) label.textContent = "أنجزت " + toArabicDigits(done) + " من " + toArabicDigits(STATIONS.length) + " محطات";
+  }
+
+  /* ---------- زر «أنهيت هذا الدرس» ---------- */
+  document.querySelectorAll("[data-complete]").forEach(function (btn) {
+    var station = btn.getAttribute("data-complete");
+    var msg = document.getElementById(btn.getAttribute("aria-describedby") || "");
+    function paint() {
+      var ok = window.Radar.isDone(station);
+      btn.classList.toggle("is-done", ok);
+      btn.setAttribute("aria-pressed", ok ? "true" : "false");
+      btn.textContent = ok ? "✓ سُجّل إنهاؤك لهذا الدرس" : "أنهيت هذا الدرس";
+      if (msg) msg.hidden = !ok;
+    }
+    btn.addEventListener("click", function () {
+      if (window.Radar.isDone(station)) window.Radar.remove("done-" + station);
+      else window.Radar.complete(station);
+      paint();
+    });
+    paint();
+  });
+
+  /* ---------- إعادة الضبط ---------- */
+  var resetBtn = document.getElementById("reset-progress");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      if (window.confirm("هل تريد مسح تقدّمك والبدء من جديد؟")) { window.Radar.reset(); window.location.reload(); }
+    });
+  }
+
+  /* ---------- الحركة ---------- */
+  function applyMotionPreference() {
+    var reduce = window.Radar.reducedMotion();
+    document.querySelectorAll("svg[data-animated]").forEach(function (svg) {
+      if (typeof svg.pauseAnimations !== "function") return;
+      if (reduce) { svg.pauseAnimations(); svg.setCurrentTime(1.2); }
+      else svg.unpauseAnimations();
+    });
+  }
+  if (reduceMotionQuery) {
+    if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener("change", applyMotionPreference);
+    else if (reduceMotionQuery.addListener) reduceMotionQuery.addListener(applyMotionPreference);
   }
 
   function reveal() {
     var els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    if (window.Radar.reducedMotion() || !("IntersectionObserver" in window)) {
+      els.forEach(function (e) { e.classList.add("in"); });
+      return;
+    }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { threshold: 0.12 });
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
     els.forEach(function (e) { io.observe(e); });
+    // ضمان: لا يبقى أي محتوى مخفيًا لأكثر من ثانيتين
+    setTimeout(function () { els.forEach(function (e) { e.classList.add("in"); }); }, 2000);
   }
 
-  buildHeader();
-  buildFooter();
-  if (current && current !== "quiz" && current !== "activity") window.Radar.mark("visit-" + current);
+  if (!persistent) showStorageNote();
   renderProgress();
+  applyMotionPreference();
   reveal();
 })();

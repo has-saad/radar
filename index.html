@@ -1,83 +1,159 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>رادار — دليلك لتقويم مصادر المعلومات</title>
-  <meta name="description" content="موقع تعليمي يساعد طلاب السنة الأولى الجامعية على تقويم مصادر المعلومات الرقمية بمعايير RADAR وكشف المعلومات المضللة.">
+  <meta name="description" content="موقع تعليمي يعلّم معايير RADAR وكيفية استخدامها لتقييم مصداقية المعلومات وكشف المعلومات المضللة. مقرر الإنترنت والتعليم.">
+  <meta name="theme-color" content="#1F3A5F">
+  <script>document.documentElement.className = "js";</script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-page="home">
-<main id="main">
+<body>
+<!-- header:start home -->
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="#1F3A5F"/><circle cx="20" cy="20" r="12" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><circle cx="20" cy="20" r="6" fill="none" stroke="#7FC4C8" stroke-width="1.5"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#2A7F86" opacity=".85"/><circle cx="27" cy="12" r="2.2" fill="#F2C14E"/></svg><span>رادار<small>دليلك لتقويم مصادر المعلومات</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> القائمة</button>
+    <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيس">
+      <ol>
+        <li><a href="index.html" aria-current="page">الرئيسة</a></li>
+        <li><a href="topic1.html" data-station="topic1"><span class="tick" aria-hidden="true">✓</span>معايير RADAR<span class="sr-only sr-status"></span></a></li>
+        <li><a href="topic2.html" data-station="topic2"><span class="tick" aria-hidden="true">✓</span>المعلومات المضللة<span class="sr-only sr-status"></span></a></li>
+        <li><a href="activity.html" data-station="activity"><span class="tick" aria-hidden="true">✓</span>النشاط التطبيقي<span class="sr-only sr-status"></span></a></li>
+        <li><a href="quiz.html" data-station="quiz"><span class="tick" aria-hidden="true">✓</span>التقويم<span class="sr-only sr-status"></span></a></li>
+        <li><a href="review.html">المراجعة</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+<div class="progress-strip">
+  <div class="wrap">
+    <span id="progress-text">تقدّمك في المسار</span>
+    <div class="progress-bar" role="progressbar" aria-label="تقدّمك في المسار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+    <span class="storage-note" id="storage-note" hidden></span>
+  </div>
+</div>
+<!-- header:end -->
+<main id="main" tabindex="-1">
   <div class="wrap">
 
-    <section class="hero">
-      <div class="reveal">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
         <span class="eyebrow">مسار تعليمي قصير · نحو ٤٠ دقيقة</span>
-        <h1>قبل أن تقتبس… <br>شغّل الرادار</h1>
-        <p class="lead">ليس كل ما يظهر في أول نتائج البحث يصلح مصدرًا لواجبك. في هذا الموقع تتعلم طريقة عملية من خمسة أسئلة تكشف بها المصدر الموثوق من غيره، وتتدرّب عليها بنفسك.</p>
+        <h1 id="hero-title">قبل أن تقتبس… شغّل الرادار</h1>
+        <p class="lead">ليس كل ما يظهر في أول نتائج البحث يصلح مصدرًا لواجبك. تتعلم هنا معايير RADAR الخمسة لتقييم مصداقية أي مصدر، وتتعرّف على أنواع المعلومات المضللة وطريقة التحقق منها، ثم تتدرّب وتختبر نفسك.</p>
         <div class="btn-row">
           <a class="btn" href="topic1.html">ابدأ المسار</a>
           <a class="btn ghost" href="#how">كيف أستخدم الموقع؟</a>
         </div>
       </div>
-      <!-- رسم الرادار: الوسيط البصري للهوية -->
-      <svg viewBox="0 0 300 300" role="img" aria-label="رسم رادار يمسح المصادر ويضيء على المصدر الموثوق">
+      <svg class="hero-art" data-animated viewBox="0 0 300 300" role="img" aria-labelledby="hero-art-title">
+        <title id="hero-art-title">رسم رادار يمسح عدة مصادر ويميّز واحدًا موثوقًا منها</title>
         <defs>
-          <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2A7F86" stop-opacity=".9"/><stop offset="1" stop-color="#2A7F86" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sweep" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2A7F86" stop-opacity=".95"/><stop offset="1" stop-color="#2A7F86" stop-opacity="0"/></radialGradient>
         </defs>
         <circle cx="150" cy="150" r="140" fill="#1F3A5F"/>
         <g fill="none" stroke="#7FC4C8" stroke-opacity=".5" stroke-width="1.5">
           <circle cx="150" cy="150" r="105"/><circle cx="150" cy="150" r="70"/><circle cx="150" cy="150" r="35"/>
           <line x1="10" y1="150" x2="290" y2="150"/><line x1="150" y1="10" x2="150" y2="290"/>
         </g>
-        <g>
-          <path d="M150 150 L150 10 A140 140 0 0 1 271 80 Z" fill="url(#g)">
-            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="6s" repeatCount="indefinite"/>
-          </path>
-        </g>
-        <circle cx="205" cy="95" r="7" fill="#F2C14E"><animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/></circle>
+        <path d="M150 150 L150 10 A140 140 0 0 1 271 80 Z" fill="url(#sweep)">
+          <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="7s" repeatCount="indefinite"/>
+        </path>
+        <circle cx="205" cy="95" r="8" fill="#F2C14E"/>
         <circle cx="95" cy="200" r="5" fill="#C9D3DE" opacity=".7"/>
         <circle cx="210" cy="215" r="5" fill="#C9D3DE" opacity=".7"/>
         <circle cx="80" cy="105" r="5" fill="#C9D3DE" opacity=".7"/>
       </svg>
     </section>
 
-    <section class="grid grid-2">
-      <div class="card reveal">
+    <aside class="page-goal" aria-labelledby="goal-title">
+      <span class="icon" aria-hidden="true">◎</span>
+      <div>
+        <h2 id="goal-title">هدف هذه الصفحة</h2>
+        <p>أن تعرف لمن صُمّم الموقع، وما الذي ستتمكّن منه بعد إنهائه، وكيف تسير في محطاته بالترتيب.</p>
+      </div>
+    </aside>
+
+    <section class="grid grid-2 reveal" style="margin-top:2rem" aria-label="الفئة والأهداف">
+      <div class="card">
         <h2>لمن هذا الموقع؟</h2>
         <table class="meta-table">
-          <tr><th>الفئة المستهدفة</th><td>طلاب السنة الأولى الجامعية الذين يكتبون أول تقاريرهم وأبحاثهم القصيرة.</td></tr>
-          <tr><th>الحاجة التعليمية</th><td>كثير من الطلاب يعتمدون على أول نتيجة في محرك البحث أو على منشورات منصات التواصل دون التحقق منها، فتدخل واجباتهم معلومات قديمة أو منحازة أو غير صحيحة. يحتاجون طريقة سريعة ومنظمة للحكم على المصدر قبل استخدامه.</td></tr>
-          <tr><th>المتطلب السابق</th><td>معرفة أساسية بالبحث في الإنترنت فقط.</td></tr>
+          <tr><th scope="row">الفئة المستهدفة</th><td>طلاب السنة الأولى الجامعية الذين يكتبون أول تقاريرهم وأبحاثهم القصيرة.</td></tr>
+          <tr><th scope="row">الحاجة التعليمية</th><td>يعتمد كثير من الطلاب على أول نتيجة في محرك البحث أو على منشورات منصات التواصل دون التحقق منها، فتدخل واجباتهم معلومات قديمة أو منحازة أو غير صحيحة. يحتاجون طريقة سريعة ومنظمة للحكم على المصدر قبل استخدامه.</td></tr>
+          <tr><th scope="row">المتطلب السابق</th><td>معرفة أساسية بالبحث في الإنترنت فقط.</td></tr>
         </table>
       </div>
-      <div class="card reveal">
+      <div class="card">
         <h2>ماذا ستتعلم؟</h2>
-        <p>بعد إنهاء المسار يُتوقع منك أن:</p>
+        <p>بعد إنهاء المسار يُتوقَّع منك أن:</p>
         <ul class="check-list">
-          <li><span class="objective-tag">هـ١</span>تطبّق معايير RADAR الخمسة على مصدر رقمي وتصدر حكمًا مبرَّرًا بقبوله أو رفضه، بدقة لا تقل عن ٨٠٪.</li>
-          <li><span class="objective-tag">هـ٢</span>تميّز بين الأنواع الثلاثة لاضطراب المعلومات (الخاطئة، والمضللة، والضارة) في أمثلة مقدَّمة، بدقة لا تقل عن ٨٠٪.</li>
-          <li><span class="objective-tag">هـ٣</span>ترتّب خطوات «القراءة الجانبية» للتحقق من جهة مجهولة، وتختار الخطوة المناسبة لموقف معيّن.</li>
+          <li><span class="objective-tag">الهدف ١</span>تطبّق معايير RADAR الخمسة على مصدر رقمي، وتصدر حكمًا مبرَّرًا بقبوله أو رفضه، بدقة لا تقل عن ٨٠٪.</li>
+          <li><span class="objective-tag">الهدف ٢</span>تميّز بين الأنواع الثلاثة لاضطراب المعلومات (الخاطئة، والمضللة، والضارة) في مواقف مقدَّمة، بدقة لا تقل عن ٨٠٪.</li>
+          <li><span class="objective-tag">الهدف ٣</span>ترتّب خطوات «القراءة الجانبية» للتحقق من جهة مجهولة، وتختار الخطوة المناسبة لموقف معيّن.</li>
         </ul>
       </div>
     </section>
 
-    <section id="how" class="reveal">
-      <h2>كيف تستخدم الموقع؟</h2>
-      <p>اتبع المسار بالترتيب. كل محطة قصيرة، وتظهر علامة <span style="color:var(--ok);font-weight:700">✓</span> بجانبها في القائمة بعد إنهائها، ويحفظ المتصفح تقدّمك تلقائيًا.</p>
+    <section id="how" class="reveal" aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">كيف تستخدم الموقع؟</h2>
+        <p>اتبع المحطات بالترتيب. بعد إنهاء كل محطة تظهر علامة ✓ عليها هنا وفي القائمة، ويحفظ متصفحك تقدّمك على جهازك فقط.</p>
+      </div>
       <ol class="path">
-        <li><a href="topic1.html">معايير RADAR</a><p>المخطط التفاعلي للأسئلة الخمسة. ~١٠ د</p></li>
-        <li><a href="topic2.html">المعلومات المضللة</a><p>أنواعها وكيف تتحقق منها بالقراءة الجانبية. ~١٠ د</p></li>
-        <li><a href="activity.html">النشاط التطبيقي</a><p>قوّم مصادر حقيقية الشكل وصنّف أمثلة. ~١٠ د</p></li>
-        <li><a href="quiz.html">التقويم</a><p>٩ أسئلة بتغذية راجعة فورية ونتيجة لكل هدف. ~٧ د</p></li>
-        <li><a href="review.html">المراجعة</a><p>ملخص، ومصطلحات، وقائمة تحقق للطباعة. ~٣ د</p></li>
+        <li data-station="topic1"><a href="topic1.html">معايير RADAR<span class="sr-status"></span></a><p>الأسئلة الخمسة ومراحل تطبيقها، مع مخطط تفاعلي. ~١٠ د</p></li>
+        <li data-station="topic2"><a href="topic2.html">المعلومات المضللة<span class="sr-status"></span></a><p>أنواعها، والحقيقة والرأي، والقراءة الجانبية. ~١٠ د</p></li>
+        <li data-station="activity"><a href="activity.html">النشاط التطبيقي<span class="sr-status"></span></a><p>قوّم ثلاثة مصادر وصنّف ستة مواقف. ~١٠ د</p></li>
+        <li data-station="quiz"><a href="quiz.html">التقويم<span class="sr-status"></span></a><p>٩ أسئلة بتغذية راجعة ونتيجة لكل هدف. ~٧ د</p></li>
+        <li><a href="review.html">المراجعة</a><p>خلاصة، وأداة تقويم سريعة، ومراجع. ~٣ د</p></li>
       </ol>
-      <div class="callout"><strong>نصيحة:</strong> لا تقفز إلى التقويم مباشرة. النشاط التطبيقي مصمم ليكشف لك أخطاءك قبل أن تُقيَّم.</div>
+      <div class="callout"><strong>نصيحة:</strong> لا تقفز إلى التقويم مباشرة. النشاط التطبيقي مصمم ليكشف لك أخطاءك ويشرحها قبل أن تُقيَّم.</div>
+    </section>
+
+    <section id="about" class="reveal" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 id="about-title">عن المشروع</h2>
+        <p>مشروع نهائي لإنتاج موقع إلكتروني تعليمي.</p>
+      </div>
+      <div class="card">
+        <div class="about-grid">
+          <div class="about-item"><b>إعداد الطالب</b><span>هاشم سعد البشري</span></div>
+          <div class="about-item"><b>إعداد الطالب</b><span>عدنان عبدالولي الغانمي</span></div>
+          <div class="about-item"><b>المقرر</b><span>الإنترنت والتعليم</span></div>
+          <div class="about-item"><b>الموضوع</b><span>معايير RADAR لتقييم مصداقية المعلومات وكشف المعلومات المضللة</span></div>
+        </div>
+        <h3 style="margin-top:1.5rem">كيف صُمّم الموقع؟</h3>
+        <ul>
+          <li><strong>نموذج التصميم التعليمي:</strong> نموذج ADDIE (Branch, 2009): حُلّلت الحاجة والفئة، ثم صُمّمت الأهداف والأنشطة، وطُوّر الموقع، ثم طُبّق واختُبر وقُوّم.</li>
+          <li><strong>المبدأ النظري:</strong> من النظرية المعرفية للتعلّم بالوسائط المتعددة (Mayer, 2020): <em>مبدأ التجزئة</em> بتقسيم المحتوى إلى محطات ووحدات قصيرة يتحكم المتعلم في الانتقال بينها، و<em>مبدأ الإشارة</em> بإبراز العناصر الأساسية بالألوان والعناوين والملخصات.</li>
+          <li><strong>الخصوصية:</strong> لا يجمع الموقع أي بيانات شخصية، ولا يرسل شيئًا إلى أي خادم. التقدّم محفوظ في متصفحك فقط.</li>
+        </ul>
+        <p style="margin:0">المراجع كاملة في <a href="review.html#refs">صفحة المراجعة</a>.</p>
+      </div>
     </section>
 
   </div>
 </main>
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>رادار</strong> — موقع تعليمي لتعليم معايير RADAR وكيفية استخدامها لتقييم مصداقية المعلومات وكشف المعلومات المضللة.
+      <dl>
+        <dt>إعداد</dt><dd>هاشم سعد البشري<br>عدنان عبدالولي الغانمي</dd>
+        <dt>المقرر</dt><dd>الإنترنت والتعليم</dd>
+      </dl>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#about">عن المشروع</a>
+      <a href="review.html#refs">المراجع</a>
+      <button type="button" class="link-btn" id="reset-progress">إعادة ضبط التقدّم</button>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
 <script src="assets/js/app.js"></script>
 </body>
 </html>
